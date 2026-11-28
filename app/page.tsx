@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SkyScene } from "@/components/SkyScene";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { Ledger, Monitor } from "@/components/ProjectLayouts";
+import { Bento, Grid, Ledger, Monitor } from "@/components/ProjectLayouts";
 import { thumbnails } from "@/components/thumbnails";
 import { education, experience, links, projects, site, type Project } from "@/content/site";
 
@@ -118,12 +118,20 @@ export default async function Page({ searchParams }: PageProps<"/">) {
           <SkyScene />
         </section>
 
-        <section id="projects" className="projects" aria-labelledby="built">
+        <section
+          id="projects"
+          className={layout === "bento" || layout === "grid" ? "projects projects-wide" : "projects"}
+          aria-labelledby="built"
+        >
           <h2 id="built">Things I&apos;ve built</h2>
           {layout === "ledger" ? (
             <Ledger flagship={<ProjectCard project={projects[0]} />} />
           ) : layout === "monitor" ? (
             <Monitor />
+          ) : layout === "bento" ? (
+            <Bento />
+          ) : layout === "grid" ? (
+            <Grid />
           ) : (
             projects.map((p) => <ProjectCard key={p.id} project={p} />)
           )}

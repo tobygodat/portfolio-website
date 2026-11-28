@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { thumbnails } from "@/components/thumbnails";
 import { projects, type Project } from "@/content/site";
 
@@ -212,3 +212,135 @@ export function Monitor() {
     </>
   );
 }
+
+const firstSentence = (s: string) => s.match(/^.*?(?<!\bSt)[.!?](?=\s|$)/)?.[0] ?? s;
+
+function CardText({ project, summary }: { project: Project; summary?: string }) {
+  const home = project.links.find((l) => l.href)?.href;
+  return (
+    <div className="card-body">
+      <p className="kicker">{[project.kind, project.award, project.context].filter(Boolean).join(" · ")}</p>
+      <h3 className="card-title">
+        {home ? (
+          <a href={home} className="title-link" target="_blank" rel="noreferrer">
+            {project.name} ↗
+          </a>
+        ) : (
+          project.name
+        )}
+      </h3>
+      {summary && <p className="summary">{summary}</p>}
+      <p className="chips">
+        {project.stack.map((s) => (
+          <span key={s} className="chip">
+            {s}
+          </span>
+        ))}
+        {project.links
+          .filter((l) => l.href !== home || !l.href)
+          .map((l) =>
+            l.href ? (
+              <a key={l.label} href={l.href} className="chip-link" target="_blank" rel="noreferrer">
+                {l.label} ↗
+              </a>
+            ) : (
+              <span key={l.label} className="chip-link">
+                {l.label}
+              </span>
+            ),
+          )}
+      </p>
+    </div>
+  );
+}
+
+export function Bento() {
+  return (
+    <div className="bento">
+      {projects.map((p, i) => {
+        const Thumb = thumbnails[p.id];
+        return (
+          <article key={p.id} className={i === 0 ? "card bento-lead" : "card"}>
+            <div className={i === 0 ? "thumb" : "thumb thumb-sm"} data-id={p.id} aria-hidden="true">
+              <Thumb />
+            </div>
+            <CardText project={p} summary={firstSentence(p.summary)} />
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+export function Grid() {
+  const [open, setOpen] = useState<Project | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (open && !dialog.current?.open) dialog.current?.showModal();
+  }, [open]);
+  const OpenThumb = open ? thumbnails[open.id] : null;
+  return (
+    <>
+      <ul className="tiles">
+        {projects.map((p, i) => {
+          const Thumb = thumbnails[p.id];
+          return (
+            <li key={p.id} className={i === 0 ? "tile tile-lead" : "tile"}>
+              <div className="thumb thumb-sm" data-id={p.id} aria-hidden="true">
+                <Thumb />
+              </div>
+              <div className="tile-body">
+                <h3 className="tile-name">
+                  <button type="button" aria-haspopup="dialog" onClick={() => setOpen(p)}>
+                    {p.name}
+                  </button>
+                </h3>
+                <p className="tile-kind">{p.kind}</p>
+                {p.award && <p className="tile-award">{p.award}</p>}
+                <p className="lrow-links tile-links">
+                  <Links project={p} />
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <dialog
+        ref={dialog}
+        className="sheet"
+        aria-labelledby="sheet-title"
+        onClose={() => setOpen(null)}
+        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+      >
+        {open && OpenThumb && (
+          <>
+            <div className="thumb" aria-hidden="true">
+              <OpenThumb />
+            </div>
+            <div className="sheet-body">
+              <p className="kicker">{[open.kind, open.award, open.context].filter(Boolean).join(" · ")}</p>
+              <h3 id="sheet-title" className="card-title">
+                {open.name}
+              </h3>
+              <p className="summary">{open.summary}</p>
+              <p className="chips">
+                {open.stack.map((s) => (
+                  <span key={s} className="chip">
+                    {s}
+                  </span>
+                ))}
+              </p>
+              <p className="lrow-links">
+                <Links project={open} />
+              </p>
+            </div>
+            <button type="button" className="sheet-close" aria-label="Close" onClick={() => dialog.current?.close()}>
+              ×
+            </button>
+          </>
+        )}
+      </dialog>
+    </>
+  );
+}
+
