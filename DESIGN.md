@@ -1,6 +1,6 @@
 ---
 name: Toby Godat
-description: A narrow, centred, name-first column in Inter, with a light theme and a soft dark theme, white cards with drawn ASCII art, and one teal accent.
+description: A narrow, centred, name-first column in Inter, with a wider grid of project tiles with drawn ASCII art, a light theme and a soft dark theme, and one teal accent.
 colors:
   ground-light: "#fafaf9"
   card-light: "#ffffff"
@@ -40,7 +40,8 @@ typography:
   name: { fontSize: "52px, down to 40px on phones", fontWeight: 700, lineHeight: 1, letterSpacing: "-0.045em" }
   headline: { fontSize: "19px", fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.02em" }
   section: { fontSize: "26px", fontWeight: 600, lineHeight: 1.2, letterSpacing: "-0.035em" }
-  card-title: { fontSize: "20px", fontWeight: 600, lineHeight: 1.2, letterSpacing: "-0.03em" }
+  tile-name: { fontSize: "16px, 15px on phones", fontWeight: 600, letterSpacing: "-0.015em" }
+  dialog-title: { fontSize: "20px", fontWeight: 600, lineHeight: 1.2, letterSpacing: "-0.03em" }
   column-title: { fontSize: "22px", fontWeight: 600, letterSpacing: "-0.03em" }
   entry-title: { fontSize: "16px", fontWeight: 600, letterSpacing: "-0.015em" }
   body: { fontSize: "16px", fontWeight: 400, lineHeight: 1.6 }
@@ -49,12 +50,13 @@ typography:
   scene: { fontSize: "13px", lineHeight: "16px" }
 spacing:
   page: "640px max, centred, 24px side gutter, 16px below 640px"
+  projects: "960px max, centred, so the grid is wider than the column"
   page-top: "32px, 16px below 640px"
   page-bottom: "56px"
   between-blocks: "88px, 64px below 640px"
   hero-gap: "40px between the text and the scene"
   card-radius: "14px"
-  drawing: "spans the top of the card, 200px tall at least"
+  drawing: "spans the top of the tile in a 132px well, 116px on phones; 200px tall at least in the dialog"
   scene: "320px tall band, as wide as the column"
 ---
 
@@ -68,9 +70,11 @@ One centred column, up to 640px wide, with empty space on both sides. Everything
 
 1. A header row. Section links (projects, work, school) sit on the left and contact links (github, linkedin, x.com, email) on the right. Each link has 12px of block padding so the tap target is about 48px tall.
 2. The hero. Toby's name, his LinkedIn headline, "Atlanta and St. Louis" in muted grey, one first-person line about AI safety in body colour, then two pill buttons, "Reach out" (email) and "See projects". The framed sky scene sits below as a band.
-3. "Things I've built". Each project is a card with a drawing on a grey well across the top and the text below it. The text is a small grey line (kind, award if any, dates), the name, the summary, and a row of stack chips followed by the project's links. A name links to the project's first real link.
+3. "Things I've built", the one block wider than the column: up to 960px, centred, so all five projects and their drawings fit in one 1280×800 screen. The projects sit in a 3-across grid of tiles, and Fiada, the first, spans two columns, so five tiles fill two rows. A tile has its drawing on a grey well across the top, then the name, the kind, the award if any, and the project's links. The whole tile is a button that opens a dialog with the full drawing, the kind, award and dates, the summary, the stack chips and the links. The links on a tile sit above that button, so they open without the dialog. The dialog takes focus, closes on Esc, the close button or a click on the backdrop, gives focus back to the tile, scrolls inside itself when it is taller than the screen, and holds the page still while open. It rises in over 180ms, or appears at once with reduced motion.
 4. Work, then School, below a hairline. A role shows its location once when consecutive positions share it.
 5. A footer with the last-updated date and the theme pill.
+
+A tile's drawing shrinks to fit its widest line, using the well's width in container query units and the line's character count (`--cols` on each drawing), so it is never clipped and stays centred. It is capped at 12px (14px for Fiada's dots), the size it shows at on a desktop.
 
 Copy lives in `content/site.ts`. Each project's drawing comes from the registry in `components/thumbnails.tsx`, keyed by project id, so a project without a drawing fails to compile.
 
@@ -104,7 +108,7 @@ A shared link shows `app/opengraph-image.png`, 1200×630 on the light ground: th
 
 ## Phones
 
-Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The header links drop to 13px with 10px gaps, so all seven stay on one row down to a 375px phone; narrower screens wrap them to a second row. The name scales down to 40px. At 390px wide nothing scrolls sideways. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
+Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The header links drop to 13px with 10px gaps, so all seven stay on one row down to a 375px phone; narrower screens wrap them to a second row. The name scales down to 40px. At 390px wide nothing scrolls sideways. The project grid drops to two across, with Fiada still spanning the full width, so all five tiles fit in one 390×844 screen. Phone tiles show the drawing, the name, the kind and the award; the links move to the dialog. In the 2-across tiles the drawings shrink to about 9 to 11px, and Stilltype drops its latency note, which the dialog still shows. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
 
 ## What was dropped
 

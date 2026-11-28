@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { SkyScene } from "@/components/SkyScene";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { thumbnails } from "@/components/thumbnails";
-import { education, experience, links, projects, site, type Project } from "@/content/site";
+import { ProjectGrid } from "@/components/ProjectGrid";
+import { education, experience, links, site } from "@/content/site";
 
 const sections = ["projects", "work", "school"];
 
@@ -14,51 +14,6 @@ function External({ href, className, children }: { href: string; className?: str
     <a href={href} className={className} target={outside ? "_blank" : undefined} rel={outside ? "noreferrer" : undefined}>
       {children}
     </a>
-  );
-}
-
-function ProjectCard({ project }: { project: Project }) {
-  const Thumb = thumbnails[project.id];
-  const home = project.links.find((l) => l.href)?.href;
-  return (
-    <article className="card">
-      <div className="thumb" aria-hidden="true">
-        <Thumb />
-      </div>
-      <div className="card-body">
-        <p className="kicker">{[project.kind, project.award, project.context].filter(Boolean).join(" · ")}</p>
-        <h3 className="card-title">
-          {home ? (
-            <External href={home} className="title-link">
-              {project.name} ↗
-            </External>
-          ) : (
-            project.name
-          )}
-        </h3>
-        <p className="summary">{project.summary}</p>
-        <p className="chips">
-          {project.stack.map((s) => (
-            <span key={s} className="chip">
-              {s}
-            </span>
-          ))}
-          {project.links
-            .filter((l) => l.href !== home || !l.href)
-            .map((l) =>
-            l.href ? (
-              <External key={l.label} href={l.href} className="chip-link">
-                {l.label} ↗
-              </External>
-            ) : (
-              <span key={l.label} className="chip-link">
-                {l.label}
-              </span>
-            ),
-          )}
-        </p>
-      </div>
-    </article>
   );
 }
 
@@ -118,9 +73,7 @@ export default function Page() {
 
         <section id="projects" className="projects" aria-labelledby="built">
           <h2 id="built">Things I&apos;ve built</h2>
-          {projects.map((p) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}
+          <ProjectGrid />
         </section>
 
         <section className="history" aria-label="Work and school">
