@@ -5,6 +5,8 @@
 
 export const site = {
   name: "Toby Godat",
+  /** The canonical address for link previews; app/sitemap.xml and app/robots.txt repeat it. */
+  url: "https://tobygodat.com",
   /** The LinkedIn headline, shown large under the name. */
   headline: "CS + Math @ Georgia Tech | Part-Time SWE @ WWT",
   /** Shown quietly under the headline. */

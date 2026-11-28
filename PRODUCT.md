@@ -34,6 +34,7 @@ Linked from resume, GitHub profile, and LinkedIn. Read once, quickly. Updated by
 - Fiada's first link is its live app, fiada.tech (restored Nov 28 2026 once the site was back up).
 - Dark mode is welcome (the reference has it) but not required.
 - No CMS, no backend, no analytics required.
+- Link previews (Nov 28 2026): the canonical address is https://tobygodat.com. The page sets og and twitter tags (summary_large_image) with a static 1200×630 image, and serves a static sitemap.xml and robots.txt. Cloudflare's managed robots.txt prepends its content-signal comments in front of the origin's file on the live site; the origin file only allows everything and names the sitemap.
 
 ## Brand Commitments
 

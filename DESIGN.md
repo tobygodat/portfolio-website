@@ -98,6 +98,10 @@ One clock ticks 8 times a second and drives the wing frames, the drift, and ever
 
 The clock stops while the tab is hidden or the scene is off screen. With reduced motion the scene is a still picture of the bird resting on the wire, which is also what the server renders. Turning reduced motion on mid-flight puts the bird straight back on the wire.
 
+## Link previews
+
+A shared link shows `app/opengraph-image.png`, 1200×630 on the light ground: the name in Inter 700, the headline, the place in muted grey, `tobygodat.com` in teal, and the wire, the pole, the cat and the teal bird from the sky scene in JetBrains Mono at the bottom right. It is a static file, so the Worker serves it like any other asset. Its source is `docs/og-image.html`: open it in a browser at 1200×630, screenshot it over the PNG, and update `app/opengraph-image.alt.txt` when the headline or place changes.
+
 ## Phones
 
 Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The name scales down to 40px. At 390px wide nothing scrolls sideways. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
