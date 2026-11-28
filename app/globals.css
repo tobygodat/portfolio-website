@@ -108,8 +108,9 @@ h3 {
   text-wrap: pretty;
 }
 
+/* The page is as wide as the projects grid; every other block keeps the 640px reading column. */
 .page {
-  max-width: 640px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 32px 0 56px;
   display: flex;
@@ -120,6 +121,15 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
+}
+
+.top,
+.hero,
+.history,
+.footer {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
 }
 
 .top {
@@ -232,17 +242,97 @@ h2 {
   letter-spacing: -0.035em;
 }
 
-.card {
+.tiles {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tile {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   overflow: hidden;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  transition: border-color 120ms;
 }
-/* The column is too narrow for the drawing beside the text, so it spans the top of the card. */
+.tile:first-child {
+  grid-column: span 2;
+}
+@media (hover: hover) {
+  .tile:hover {
+    border-color: var(--outline);
+  }
+  .tile:hover .tile-name {
+    color: var(--accent);
+  }
+}
+.tile-body {
+  flex: 1;
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tile-name {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  transition: color 120ms;
+}
+/* The name's button covers the whole tile, so the tile opens the dialog; the links sit above it. */
+.tile-name button {
+  all: unset;
+  cursor: pointer;
+}
+.tile-name button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.tile-name button:focus-visible {
+  outline: none;
+}
+.tile-name button:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.tile-kind {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.tile-award {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.tile-links {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  width: fit-content;
+  font-size: 13px;
+}
+.tile-links a,
+.tile-links span {
+  padding: 13px 0;
+  margin: -11px 0;
+}
+.tile-links span {
+  color: var(--muted);
+}
+
 .thumb {
-  flex: 1 1 100%;
   min-height: 200px;
   padding: 24px;
   display: flex;
@@ -265,6 +355,7 @@ h2 {
   color: var(--muted);
 }
 .thumb-fiada {
+  --cols: 25;
   font-size: 14px;
   font-weight: 300;
 }
@@ -275,6 +366,43 @@ h2 {
 .thumb-inkling,
 .thumb-slsg {
   font-size: 13px;
+}
+.thumb-keystone {
+  --cols: 27;
+}
+.thumb-inkling {
+  --cols: 29;
+}
+.thumb-slsg {
+  --cols: 25;
+}
+/* A tile's drawing shrinks to fit its widest line, so it is never clipped. Mono glyphs are 0.6em wide; the extra 0.005 covers fallback glyphs. */
+.tile-well {
+  container-type: inline-size;
+  min-height: 0;
+  height: 132px;
+  padding: 6px;
+}
+.tile-well .thumb-art {
+  font-size: min(var(--max, 12px), calc(100cqi / (var(--cols) * 0.605)));
+  line-height: 1.2;
+}
+.tile-well .thumb-fiada {
+  --max: 14px;
+}
+.tile-well .thumb-stilltype {
+  gap: 6px;
+  padding-inline: 10px;
+}
+.tile-well .thumb-note {
+  font-size: 11px;
+}
+.tile-well .thumb-typing {
+  font-size: 17px;
+}
+.tile-well .thumb-typing .caret {
+  height: 21px;
+  vertical-align: -4px;
 }
 .thumb-stilltype {
   display: flex;
@@ -309,27 +437,9 @@ h2 {
   background: var(--accent);
 }
 
-.card-body {
-  flex: 1 1 100%;
-  min-width: 0;
-  padding: 22px 24px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
 .kicker {
   font-size: 13px;
   color: var(--muted);
-}
-.card-title {
-  color: var(--ink);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-}
-.title-link {
-  text-decoration: none;
 }
 .summary {
   font-size: 15px;
@@ -349,11 +459,72 @@ h2 {
   background: var(--chip);
   border-radius: 999px;
 }
-.chip-link {
-  padding: 4px 0 4px 6px;
+
+.sheet {
+  margin: auto;
+  padding: 0;
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--body);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
-span.chip-link {
-  color: var(--muted);
+.sheet::backdrop {
+  background: color-mix(in srgb, var(--ground) 85%, transparent);
+}
+:root:has(.sheet[open]) {
+  overflow: hidden;
+}
+.sheet-inner {
+  position: relative;
+}
+.sheet-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--body);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sheet-close:hover {
+  color: var(--accent);
+}
+.sheet-close:focus-visible {
+  outline-offset: -6px;
+}
+.sheet-body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sheet-title {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.sheet-links {
+  margin-top: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: sheet-in 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 .history {
@@ -508,8 +679,46 @@ span.chip-link {
   .scene {
     display: none;
   }
-  .card-body {
-    padding: 20px;
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tile-well {
+    height: 116px;
+    padding: 6px 4px;
+  }
+  .tile-well .thumb-art {
+    --max: 11px;
+  }
+  .tile:first-child .thumb-fiada {
+    --max: 12px;
+  }
+  .tile-well .thumb-typing {
+    font-size: 15px;
+  }
+  .tile-well .thumb-note:last-child {
+    display: none;
+  }
+  .tile-body {
+    padding: 10px 12px 12px;
+  }
+  .tile-name {
+    font-size: 15px;
+  }
+  .tile-kind {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .tile-body .tile-award,
+  .tile-body .tile-links {
+    display: none;
+  }
+  .sheet .thumb {
+    min-height: 0;
+    padding: 20px 12px;
+  }
+  .sheet-body {
+    padding: 18px 20px 20px;
   }
 }
 
