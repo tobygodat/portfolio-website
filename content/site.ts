@@ -1,14 +1,18 @@
 /**
  * Everything on the site lives here. Edit this file, not the components.
- * Facts come from the resume and Notion (Oct 2026); keep them true.
+ * Facts come from the resume, the project repos, Linear and Notion (Nov 2026); keep them true.
  */
 
 export const site = {
   name: "Toby Godat",
+  /** The canonical address for link previews; app/sitemap.xml and app/robots.txt repeat it. */
+  url: "https://tobygodat.com",
   /** The LinkedIn headline, shown large under the name. */
   headline: "CS + Math @ Georgia Tech | Part-Time SWE @ WWT",
   /** Shown quietly under the headline. */
   place: "Atlanta and St. Louis",
+  /** Where Toby's head is lately, under the place. His own words (Nov 28 2026). */
+  focus: "Lately I'm deep into AI safety and alignment: mechanistic interpretability, chain-of-thought monitoring, and how we build an abundant future that's kind to humans.",
   /** Browser tab and link previews. */
   description:
     "Toby Godat is a software engineer and math & computing student at Georgia Tech, building developer tools and full-stack products.",
@@ -55,7 +59,7 @@ export const experience: Role[] = [
 ];
 
 export type Project = {
-  id: "fiada" | "keystone" | "stilltype";
+  id: "fiada" | "inkling" | "slsg-id" | "keystone" | "stilltype";
   name: string;
   /** What it is, in a few words; leads the card's small line. */
   kind: string;
@@ -80,11 +84,31 @@ export const projects: Project[] = [
     summary:
       "A zoomable map of a codebase that lights up the files your AI coding agent touches. It matched 81 of 88 frontend HTTP calls to backend routes in Outline, a knowledge base app, with no wrong matches. Replacing SVG with Canvas cut mean zoom frame time from about 60 to 17\u00A0ms on a 13K-node Next.js map in benchmarks.",
     stack: ["TypeScript", "React", "Fastify", "tree-sitter", "MCP"],
-    // fiada.tech is left off while its indexer is down; add { label: "live app", href: "https://fiada.tech" } first once it is back.
     links: [
+      { label: "live app", href: "https://fiada.tech" },
       { label: "github", href: "https://github.com/tobygodat/fiada" },
       { label: "npm", href: "https://www.npmjs.com/package/@fiadatech/agent" },
     ],
+  },
+  {
+    id: "inkling",
+    name: "Inkling",
+    kind: "Reading and writing app for Mac and iPhone",
+    context: "Nov 2026 – present",
+    summary:
+      "One app for reading and writing: saved articles, newsletters and RSS feeds, a library of EPUBs and text PDFs, and a page where AI on your own Claude, Gemini or ChatGPT key proposes changes you tick or cross one at a time. A SwiftUI app runs on a shared Rust core through UniFFI, syncs through a Cloudflare Worker, and lets agents read the library over MCP.",
+    stack: ["Rust", "SwiftUI", "UniFFI", "Cloudflare Workers", "MCP"],
+    links: [{ label: "github", href: "https://github.com/tobygodat/inkling" }],
+  },
+  {
+    id: "slsg-id",
+    name: "SLSG ID",
+    kind: "Player ID app for a youth soccer club",
+    context: "Nov 2026 – present",
+    summary:
+      "An installable phone app for St. Louis Scott Gallagher's staff, built to replace the club's separate Glide apps and team spreadsheets; the Missouri boys division alone tracks 2,000+ players in a 165-column Google Sheet. Directors rate players pitchside and plan next season's teams, and coaches see only the teams they're assigned. Ratings work offline and sync to the club's Google Sheets through a Cloudflare Worker, and full evaluations live in Cloudflare KV.",
+    stack: ["TypeScript", "React", "Effect", "Cloudflare Workers", "Google Sheets API"],
+    links: [{ label: "staff-only app" }, { label: "private repo" }],
   },
   {
     id: "keystone",

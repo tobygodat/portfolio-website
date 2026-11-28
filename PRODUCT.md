@@ -31,9 +31,10 @@ Linked from resume, GitHub profile, and LinkedIn. Read once, quickly. Updated by
 - Sections confirmed (revised Nov 10 2026): a hero with Toby's name, LinkedIn headline and places, then Projects, Work, and School from the resume, all on one page. The page has no photo slot. Fun extras were offered and then dropped by Toby ("leave them out for now").
 - Links confirmed: GitHub https://github.com/tobygodat/, LinkedIn https://www.linkedin.com/in/tobygodat/, X https://x.com/tobygodat, email tobygodat@gmail.com. The resume PDF and the per-role bullet points were removed from the site at Toby's request (Sep 17 2026); roles show org, title, dates, and location only.
 - Phone number from the resume must NOT appear on the site.
-- Fiada's fiada.tech link is off the site while its indexer is down. Add it back as Fiada's first link in `content/site.ts` once it is up.
+- Fiada's first link is its live app, fiada.tech (restored Nov 28 2026 once the site was back up).
 - Dark mode is welcome (the reference has it) but not required.
 - No CMS, no backend, no analytics required.
+- Link previews (Nov 28 2026): the canonical address is https://tobygodat.com. The page sets og and twitter tags (summary_large_image) with a static 1200×630 image, and serves a static sitemap.xml and robots.txt. Cloudflare's managed robots.txt prepends its content-signal comments in front of the origin's file on the live site; the origin file only allows everything and names the sitemap.
 
 ## Brand Commitments
 
@@ -44,6 +45,7 @@ Linked from resume, GitHub profile, and LinkedIn. Read once, quickly. Updated by
 - Structure (revised Nov 10 2026): one page at `/` with the hero, projects, then work and school side by side; `/projects`, `/experience`, and `/education` redirect to `#projects`, `#work`, and `#school`. The earlier Linux home-directory routes, tree nav, and typed shell session were removed.
 - Visual direction (Nov 10 2026): Toby picked a single-column, name-first page from a design canvas, set in Inter, with a light theme and a soft dark theme and a teal accent; it replaced the two-panel sidebar page. See DESIGN.md.
 - The hero line under the name is Toby's LinkedIn headline, verbatim: "CS + Math @ Georgia Tech | Part-Time SWE @ WWT". The quiet line under it is "Atlanta and St. Louis". The earlier About paragraphs are gone.
+- AI-safety line, under the place line: "Lately I'm deep into AI safety and alignment: mechanistic interpretability, chain-of-thought monitoring, and how we build an abundant future that's kind to humans." This is Toby's own wording, dictated on Nov 28 2026 ("i say ai safety and alignment. specifically mechanistic interpretability. chain of thought monitoring, and how we can make. an abundant future, more charitable to humans"), lightly tidied with his three topics in his order. It replaces an earlier Notion-sourced line. It claims interests only: no role, fellowship, course result or publication.
 
 ## Evidence on Hand
 
@@ -60,6 +62,10 @@ Projects:
 - Baskr, UC Berkeley AI Hackathon 2026, Jun 2026. Python, FastAPI, React, TypeScript, Redis, Docker, Vercel. Agentic research platform built in 36 hours by 3 people; OpenAI embeddings + Redis vector search + Claude classify papers against persistent lab memory; 6-source Redis Streams pipeline; 350+ automated tests.
 - CartWatch, HackGT 12, Sep 2025. React, Python, AWS Amplify, Cloud Firestore. Financial insights app + Chrome extension in 36 hours, 4-person team; P10/P50/P90 balance projections from 1,000-run Monte Carlo simulations on Capital One Nessie API data.
 - orbitOS, Sep 2026. React, TypeScript, Python, Supabase. Deployed productivity app: editable weekly Google Calendar view + in-app Google Drive PDF reader; Supabase Postgres + Vercel serverless.
+
+Projects added Nov 28 2026 (not on the resume; sources named per fact):
+- Inkling, Nov 2026 – present. Reading and writing app for Mac and iPhone: saved articles (the Worker files them in the Queue), newsletters and RSS feeds (the Inbox), a Library of EPUBs and PDFs with selectable text (scanned PDFs are refused), and a writing page where bring-your-own-key AI (Claude, Gemini, ChatGPT) proposes changes accepted or rejected one at a time. Native SwiftUI app over a Rust core through UniFFI (ADR 0007), a Cloudflare Worker for sync, an MCP server for agents. Sources: github.com/tobygodat/inkling (public; README, PRODUCT.md, docs/ARCHITECTURE.md), Linear project Inkling (started Nov 11 2026), Notion eudaimonia/projects/inkling. "Inkling" is a working name.
+- SLSG ID, Nov 2026 – present. Installable phone PWA for St. Louis Scott Gallagher staff: pitchside ratings, coach ratings and evaluations scoped to each coach's assigned teams and groups, 2027/28 team builder, offline edit queue. Ratings and team plans sync to the club's 2026-27 Google Sheets through a Cloudflare Worker; full evaluations live in Cloudflare KV. The 2,000+ players and the 165-column sheet are the MO Boys division's numbers from TOB-552, which Toby wrote. The open PR #1 widens the app to all four divisions and calls it a replacement for 14 Glide apps, so the card says only "separate Glide apps" and "built to replace" until it ships. Stack from the repo README: React, Effect, TypeScript, Vite, Cloudflare Workers. The repo (tobygodat/slsg-migration) is private and slsg.tobygodat.com sits behind Cloudflare Access, so the card shows "staff-only app" and "private repo" as plain text. Sources: Linear project SLSG ID and TOB-552, Notion eudaimonia/projects/SLSG spreadsheet migration.
 
 Skills: Java, Python, TypeScript/JavaScript, SQL, C, HTML/CSS, SystemVerilog. React, Vue.js, AngularJS, Node.js, Grails, FastAPI. Git, Docker, GitHub Actions, Codefresh, AWS Amplify, Cloud Firestore, Vercel, Render.
 

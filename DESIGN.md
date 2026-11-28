@@ -67,7 +67,7 @@ This records how the page looks today. It is a reference, not a rulebook. When t
 One centred column, up to 640px wide, with empty space on both sides. Everything stacks, in this order:
 
 1. A header row. Section links (projects, work, school) sit on the left and contact links (github, linkedin, x.com, email) on the right. Each link has 12px of block padding so the tap target is about 48px tall.
-2. The hero. Toby's name, his LinkedIn headline, "Atlanta and St. Louis", then two pill buttons, "Reach out" (email) and "See projects". The framed sky scene sits below as a band.
+2. The hero. Toby's name, his LinkedIn headline, "Atlanta and St. Louis" in muted grey, one first-person line about AI safety in body colour, then two pill buttons, "Reach out" (email) and "See projects". The framed sky scene sits below as a band.
 3. "Things I've built". Each project is a card with a drawing on a grey well across the top and the text below it. The text is a small grey line (kind, award if any, dates), the name, the summary, and a row of stack chips followed by the project's links. A name links to the project's first real link.
 4. Work, then School, below a hairline. A role shows its location once when consecutive positions share it.
 5. A footer with the last-updated date and the theme pill.
@@ -78,7 +78,7 @@ Copy lives in `content/site.ts`. Each project's drawing comes from the registry 
 
 Inter carries everything readable. The name is the largest thing on the page, so a skimmer reads it first, then the headline at 19px and 500. Section titles are 26px and 600, and project names are 20px. Body text is 16px, summaries are 15px with a looser 1.7 line height, and dates, kickers and coursework are muted.
 
-JetBrains Mono is only for drawings: the scene and the three project thumbnails. Glyphs it lacks in the Latin subset, such as box-drawing lines and dots, fall back to the system monospace face.
+JetBrains Mono is only for drawings: the scene and the project thumbnails. Glyphs it lacks in the Latin subset, such as box-drawing lines and dots, fall back to the system monospace face.
 
 ## Colour
 
@@ -86,7 +86,7 @@ Each theme is one table of tokens on `:root[data-theme="light"]` and `:root[data
 
 A script in the document head applies the saved theme or, without one, the system preference, before paint. The footer pill swaps it, saves the choice, and the swap is instant. The browser chrome colour follows the two grounds.
 
-Teal is the accent. It marks what reacts to you: links and nav turn teal on hover, the filled button turns teal on hover, and focus rings are teal. In the drawings it marks the one thing to look at: the lit path in Fiada's map, Keystone's recovery lines, Stilltype's weak pairs and caret, and the bird. Nothing else is teal.
+Teal is the accent. It marks what reacts to you: links and nav turn teal on hover, the filled button turns teal on hover, and focus rings are teal. Drawing text is muted grey, which keeps 4.5:1 on the grey well in both themes. The quiet parts, Fiada's scattered dots and Stilltype's untyped words, are set in a light weight (300) rather than a fainter grey, so the drawings stay soft without failing contrast. In the drawings teal marks the one thing to look at: the lit path in Fiada's map, the change Inkling's writer keeps, the rating SLSG ID just took, Keystone's recovery lines, Stilltype's weak pairs and caret, and the bird. Nothing else on the page is teal.
 
 ## Sky scene
 
@@ -98,9 +98,13 @@ One clock ticks 8 times a second and drives the wing frames, the drift, and ever
 
 The clock stops while the tab is hidden or the scene is off screen. With reduced motion the scene is a still picture of the bird resting on the wire, which is also what the server renders. Turning reduced motion on mid-flight puts the bird straight back on the wire.
 
+## Link previews
+
+A shared link shows `app/opengraph-image.png`, 1200×630 on the light ground: the name in Inter 700, the headline, the place in muted grey, `tobygodat.com` in teal, and the wire, the pole, the cat and the teal bird from the sky scene in JetBrains Mono at the bottom right. It is a static file, so the Worker serves it like any other asset. Its source is `docs/og-image.html`: open it in a browser at 1200×630, screenshot it over the PNG, and update `app/opengraph-image.alt.txt` when the headline or place changes.
+
 ## Phones
 
-Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The name scales down to 40px. At 390px wide nothing scrolls sideways. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
+Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The header links drop to 13px with 10px gaps, so all seven stay on one row down to a 375px phone; narrower screens wrap them to a second row. The name scales down to 40px. At 390px wide nothing scrolls sideways. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
 
 ## What was dropped
 

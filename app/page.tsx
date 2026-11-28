@@ -103,6 +103,7 @@ export default function Page() {
             <h1 id="name">{site.name}</h1>
             <p className="headline">{site.headline}</p>
             <p className="place">{site.place}</p>
+            <p className="focus">{site.focus}</p>
             <p className="actions">
               <a className="button button-fill" href={email.href}>
                 Reach out
