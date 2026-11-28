@@ -17,14 +17,27 @@ function External({ href, className, children }: { href: string; className?: str
   );
 }
 
-function Entry({ title, href, rows, note }: { title: string; href?: string; rows: { what: string; when: string }[]; note?: string }) {
+function Entry({
+  title,
+  href,
+  rows,
+  note,
+}: {
+  title: string;
+  href?: string;
+  rows: { what: string; when: string; current?: boolean }[];
+  note?: string;
+}) {
   return (
     <div className="entry">
       <h3 className="entry-title">{href ? <External href={href}>{title}</External> : title}</h3>
       {rows.map((r) => (
         <p key={r.what + r.when} className="entry-row">
           <span>{r.what}</span>
-          <span className="when">{r.when}</span>
+          <span className="when">
+            {r.current && <span className="status-dot" aria-hidden="true" />}
+            {r.when}
+          </span>
         </p>
       ))}
       {note && <p className="entry-note">{note}</p>}
@@ -34,7 +47,7 @@ function Entry({ title, href, rows, note }: { title: string; href?: string; rows
 
 export default function Page() {
   return (
-    <div className="page">
+    <div className="page" id="top">
       <header className="top">
         <nav aria-label="Sections" className="top-nav">
           {sections.map((id) => (
@@ -43,13 +56,16 @@ export default function Page() {
             </a>
           ))}
         </nav>
-        <nav aria-label="Elsewhere" className="top-nav">
-          {links.map((l) => (
-            <External key={l.href} href={l.href}>
-              {l.label}
-            </External>
-          ))}
-        </nav>
+        <div className="top-right">
+          <nav aria-label="Elsewhere" className="top-nav">
+            {links.map((l) => (
+              <External key={l.href} href={l.href}>
+                {l.label}
+              </External>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="main">
@@ -87,6 +103,7 @@ export default function Page() {
                 rows={r.positions.map((pos, i) => ({
                   what: pos.location === r.positions[i + 1]?.location ? pos.role : `${pos.role} · ${pos.location}`,
                   when: pos.dates,
+                  current: pos.dates.toLowerCase().includes("present"),
                 }))}
               />
             ))}
@@ -105,7 +122,9 @@ export default function Page() {
 
       <footer className="footer">
         <span>last updated {site.updated.toLowerCase()}</span>
-        <ThemeToggle />
+        <a href="#top" className="footer-top">
+          back to top ↑
+        </a>
       </footer>
     </div>
   );

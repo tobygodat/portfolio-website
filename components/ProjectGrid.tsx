@@ -1,9 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { useTheme } from "@/components/ThemeToggle";
 import { thumbnails } from "@/components/thumbnails";
 import { projectGroups, type Project } from "@/content/site";
+
+const allProjects: Project[] = projectGroups.flatMap((g) => g.projects);
 
 function Links({ project }: { project: Project }) {
   return project.links.map((l) =>
@@ -18,20 +21,54 @@ function Links({ project }: { project: Project }) {
 }
 
 export function ProjectGrid() {
+  const theme = useTheme();
+  const dark = theme === "dark";
   const dialog = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
   const [open, setOpen] = useState<Project | null>(null);
-  const [dark, setDark] = useState(false);
+  const [hoveredId, setHoveredId] = useState<Project["id"] | null>(null);
+  const [focusedId, setFocusedId] = useState<Project["id"] | null>(null);
+
   const OpenThumb = open && thumbnails[open.id];
+  const openIndex = open ? allProjects.findIndex((p) => p.id === open.id) : -1;
+  const prevProject = openIndex >= 0 ? allProjects[(openIndex - 1 + allProjects.length) % allProjects.length] : null;
+  const nextProject = openIndex >= 0 ? allProjects[(openIndex + 1) % allProjects.length] : null;
 
   function show(project: Project, button: HTMLButtonElement) {
     opener.current = button;
     flushSync(() => {
       setOpen(project);
-      setDark(document.documentElement.dataset.theme === "dark");
     });
     dialog.current?.showModal();
   }
+
+  function stepProject(delta: -1 | 1) {
+    setOpen((curr) => {
+      if (!curr) return null;
+      const idx = allProjects.findIndex((p) => p.id === curr.id);
+      return allProjects[(idx + delta + allProjects.length) % allProjects.length];
+    });
+    if (dialog.current) dialog.current.scrollTop = 0;
+  }
+
+  const isOpen = open !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        const delta = e.key === "ArrowLeft" ? -1 : 1;
+        setOpen((curr) => {
+          if (!curr) return null;
+          const idx = allProjects.findIndex((p) => p.id === curr.id);
+          return allProjects[(idx + delta + allProjects.length) % allProjects.length];
+        });
+        if (dialog.current) dialog.current.scrollTop = 0;
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   return (
     <>
@@ -41,17 +78,36 @@ export function ProjectGrid() {
           <ul className="tiles">
             {group.projects.map((p) => {
               const Thumb = thumbnails[p.id];
+              const isActive = hoveredId === p.id || focusedId === p.id;
               return (
-                <li key={p.id} className="tile">
+                <li
+                  key={p.id}
+                  className="tile"
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") setHoveredId(p.id);
+                  }}
+                  onPointerLeave={() => setHoveredId((id) => (id === p.id ? null : id))}
+                >
                   <div className="thumb tile-well" aria-hidden="true">
-                    <Thumb />
+                    <Thumb active={isActive} />
                   </div>
                   <div className="tile-body">
-                    <h4 className="tile-name">
-                      <button type="button" aria-haspopup="dialog" onClick={(e) => show(p, e.currentTarget)}>
-                        {p.name}
-                      </button>
-                    </h4>
+                    <div className="tile-head">
+                      <h4 className="tile-name">
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          onFocus={() => setFocusedId(p.id)}
+                          onBlur={() => setFocusedId((id) => (id === p.id ? null : id))}
+                          onClick={(e) => show(p, e.currentTarget)}
+                        >
+                          {p.name}
+                        </button>
+                      </h4>
+                      <span className="tile-cue" aria-hidden="true">
+                        details →
+                      </span>
+                    </div>
                     <p className="tile-kind">{p.kind}</p>
                     {p.award && <p className="tile-award">{p.award}</p>}
                     <p className="tile-links">
@@ -95,7 +151,7 @@ export function ProjectGrid() {
               </figure>
             ) : (
               <div className="thumb" aria-hidden="true">
-                <OpenThumb />
+                <OpenThumb active />
               </div>
             )}
             <div className="sheet-body">
@@ -122,6 +178,19 @@ export function ProjectGrid() {
               <p className="tile-links sheet-links">
                 <Links project={open} />
               </p>
+              {prevProject && nextProject && (
+                <nav className="sheet-nav" aria-label="Other projects">
+                  <button type="button" className="sheet-nav-btn" onClick={() => stepProject(-1)}>
+                    <span aria-hidden="true">←</span> {prevProject.name}
+                  </button>
+                  <span className="sheet-count" aria-live="polite">
+                    {openIndex + 1} / {allProjects.length}
+                  </span>
+                  <button type="button" className="sheet-nav-btn" onClick={() => stepProject(1)}>
+                    {nextProject.name} <span aria-hidden="true">→</span>
+                  </button>
+                </nav>
+              )}
             </div>
           </div>
         )}
