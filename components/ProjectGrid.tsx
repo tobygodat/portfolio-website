@@ -85,6 +85,14 @@ export function ProjectGrid() {
                 {open.name}
               </h2>
               <p className="summary">{open.summary}</p>
+              <h3 className="sheet-heading">How it works</h3>
+              <p className="summary">{open.how}</p>
+              <h3 className="sheet-heading">Highlights</h3>
+              <ul className="highlights">
+                {open.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
               <p className="chips">
                 {open.stack.map((s) => (
                   <span key={s} className="chip">
