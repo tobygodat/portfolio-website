@@ -48,3 +48,6 @@ next-env.d.ts
 # Cloudflare / OpenNext build output
 .open-next/
 .wrangler/
+
+# Verification evidence (.claude/skills/verify-portfolio)
+/.verify/
