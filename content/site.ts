@@ -1,6 +1,6 @@
 /**
  * Everything on the site lives here. Edit this file, not the components.
- * Facts come from the resume and Notion (Oct 2026); keep them true.
+ * Facts come from the resume, the project repos, Linear and Notion (Nov 2026); keep them true.
  */
 
 export const site = {
@@ -55,7 +55,7 @@ export const experience: Role[] = [
 ];
 
 export type Project = {
-  id: "fiada" | "keystone" | "stilltype";
+  id: "fiada" | "inkling" | "slsg-id" | "keystone" | "stilltype";
   name: string;
   /** What it is, in a few words; leads the card's small line. */
   kind: string;
@@ -85,6 +85,26 @@ export const projects: Project[] = [
       { label: "github", href: "https://github.com/tobygodat/fiada" },
       { label: "npm", href: "https://www.npmjs.com/package/@fiadatech/agent" },
     ],
+  },
+  {
+    id: "inkling",
+    name: "Inkling",
+    kind: "Reading and writing app for Mac and iPhone",
+    context: "Nov 2026 – present",
+    summary:
+      "One app for reading and writing: saved articles, newsletters and RSS feeds, a library of EPUBs and text PDFs, and a page where AI on your own Claude, Gemini or ChatGPT key proposes changes you tick or cross one at a time. A SwiftUI app runs on a shared Rust core through UniFFI, syncs through a Cloudflare Worker, and lets agents read the library over MCP.",
+    stack: ["Rust", "SwiftUI", "UniFFI", "Cloudflare Workers", "MCP"],
+    links: [{ label: "github", href: "https://github.com/tobygodat/inkling" }],
+  },
+  {
+    id: "slsg-id",
+    name: "SLSG ID",
+    kind: "Player ID app for a youth soccer club",
+    context: "Nov 2026 – present",
+    summary:
+      "An installable phone app for St. Louis Scott Gallagher's staff, built to replace the club's separate Glide apps and team spreadsheets; the Missouri boys division alone tracks 2,000+ players in a 165-column Google Sheet. Directors rate players pitchside and plan next season's teams, and coaches see only the teams they're assigned. Ratings work offline and sync to the club's Google Sheets through a Cloudflare Worker, and full evaluations live in Cloudflare KV.",
+    stack: ["TypeScript", "React", "Effect", "Cloudflare Workers", "Google Sheets API"],
+    links: [{ label: "staff-only app" }, { label: "private repo" }],
   },
   {
     id: "keystone",

@@ -23,6 +23,31 @@ function Fiada() {
   );
 }
 
+function Inkling() {
+  return (
+    <pre className="thumb-art thumb-inkling">
+      {"inbox   library   "}
+      <span className="ink">writing</span>
+      {"\n─────────────────────────\nthe rain came in sideways\noff the river, and the\ntown went [-still-]"}
+      <Hl>{"{+quiet+}"}</Hl>
+      {".\n\n        "}
+      <Hl>✓ keep</Hl>
+      {"   ✗ skip"}
+    </pre>
+  );
+}
+
+function SlsgId() {
+  return (
+    <pre className="thumb-art thumb-slsg">
+      <span className="ink">U12 · pitchside</span>
+      {"\n─────────────────────────\n#04   ●●●○○  3.0\n#07   ●●○○○  2.5\n"}
+      <Hl>#11   ●●●●○  4.5</Hl>
+      {"\n#15   ●●●○○  3.5\n─────────────────────────\noffline · 1 edit queued"}
+    </pre>
+  );
+}
+
 function Keystone() {
   return (
     <pre className="thumb-art thumb-keystone">
@@ -60,6 +85,8 @@ function Stilltype() {
 /** One drawing per project, keyed by id so a new project fails to compile until it has one. */
 export const thumbnails: Record<Project["id"], () => ReactNode> = {
   fiada: Fiada,
+  inkling: Inkling,
+  "slsg-id": SlsgId,
   keystone: Keystone,
   stilltype: Stilltype,
 };

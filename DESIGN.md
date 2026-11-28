@@ -78,7 +78,7 @@ Copy lives in `content/site.ts`. Each project's drawing comes from the registry 
 
 Inter carries everything readable. The name is the largest thing on the page, so a skimmer reads it first, then the headline at 19px and 500. Section titles are 26px and 600, and project names are 20px. Body text is 16px, summaries are 15px with a looser 1.7 line height, and dates, kickers and coursework are muted.
 
-JetBrains Mono is only for drawings: the scene and the three project thumbnails. Glyphs it lacks in the Latin subset, such as box-drawing lines and dots, fall back to the system monospace face.
+JetBrains Mono is only for drawings: the scene and the project thumbnails. Glyphs it lacks in the Latin subset, such as box-drawing lines and dots, fall back to the system monospace face.
 
 ## Colour
 
@@ -86,7 +86,7 @@ Each theme is one table of tokens on `:root[data-theme="light"]` and `:root[data
 
 A script in the document head applies the saved theme or, without one, the system preference, before paint. The footer pill swaps it, saves the choice, and the swap is instant. The browser chrome colour follows the two grounds.
 
-Teal is the accent. It marks what reacts to you: links and nav turn teal on hover, the filled button turns teal on hover, and focus rings are teal. In the drawings it marks the one thing to look at: the lit path in Fiada's map, Keystone's recovery lines, Stilltype's weak pairs and caret, and the bird. Nothing else is teal.
+Teal is the accent. It marks what reacts to you: links and nav turn teal on hover, the filled button turns teal on hover, and focus rings are teal. In the drawings it marks the one thing to look at: the lit path in Fiada's map, the change Inkling's writer keeps, the rating SLSG ID just took, Keystone's recovery lines, Stilltype's weak pairs and caret, and the bird. Nothing else is teal.
 
 ## Sky scene
 

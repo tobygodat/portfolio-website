@@ -253,7 +253,9 @@ h2 {
   font-size: 14px;
   color: var(--faint);
 }
-.thumb-keystone {
+.thumb-keystone,
+.thumb-inkling,
+.thumb-slsg {
   font-size: 13px;
   color: var(--quiet);
 }
