@@ -80,8 +80,8 @@ export const projects: Project[] = [
     summary:
       "A zoomable map of a codebase that lights up the files your AI coding agent touches. It matched 81 of 88 frontend HTTP calls to backend routes in Outline, a knowledge base app, with no wrong matches. Replacing SVG with Canvas cut mean zoom frame time from about 60 to 17\u00A0ms on a 13K-node Next.js map in benchmarks.",
     stack: ["TypeScript", "React", "Fastify", "tree-sitter", "MCP"],
-    // fiada.tech is left off while its indexer is down; add { label: "live app", href: "https://fiada.tech" } first once it is back.
     links: [
+      { label: "live app", href: "https://fiada.tech" },
       { label: "github", href: "https://github.com/tobygodat/fiada" },
       { label: "npm", href: "https://www.npmjs.com/package/@fiadatech/agent" },
     ],

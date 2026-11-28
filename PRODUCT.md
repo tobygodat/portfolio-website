@@ -31,7 +31,7 @@ Linked from resume, GitHub profile, and LinkedIn. Read once, quickly. Updated by
 - Sections confirmed (revised Nov 10 2026): a hero with Toby's name, LinkedIn headline and places, then Projects, Work, and School from the resume, all on one page. The page has no photo slot. Fun extras were offered and then dropped by Toby ("leave them out for now").
 - Links confirmed: GitHub https://github.com/tobygodat/, LinkedIn https://www.linkedin.com/in/tobygodat/, X https://x.com/tobygodat, email tobygodat@gmail.com. The resume PDF and the per-role bullet points were removed from the site at Toby's request (Sep 17 2026); roles show org, title, dates, and location only.
 - Phone number from the resume must NOT appear on the site.
-- Fiada's fiada.tech link is off the site while its indexer is down. Add it back as Fiada's first link in `content/site.ts` once it is up.
+- Fiada's first link is its live app, fiada.tech (restored Nov 28 2026 once the site was back up).
 - Dark mode is welcome (the reference has it) but not required.
 - No CMS, no backend, no analytics required.
 
