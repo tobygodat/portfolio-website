@@ -87,7 +87,7 @@ function Vidarpm() {
     <pre className="thumb-art thumb-vidarpm">
       <span className="ink">check-in · demo patient</span>
       {"\n─────────────────────────\nhow are you feeling?\n  ○ rough  ● okay  ○ good\nany new symptoms?\n  ● no     ○ yes\n─────────────────────────\n"}
-      <Hl>✓ saved · audit logged</Hl>
+      <Hl>✓ check-in saved</Hl>
     </pre>
   );
 }

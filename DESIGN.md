@@ -91,7 +91,7 @@ Each theme is one table of tokens on `:root[data-theme="light"]` and `:root[data
 
 A script in the document head applies the saved theme or, without one, the system preference, before paint. The footer pill swaps it, saves the choice, and the swap is instant. The browser chrome colour follows the two grounds.
 
-Teal is the accent. It marks what reacts to you: links and nav turn teal on hover, the filled button turns teal on hover, and focus rings are teal. Drawing text is muted grey, which keeps 4.5:1 on the grey well in both themes. The quiet parts, Fiada's scattered dots and Stilltype's untyped words, are set in a light weight (300) rather than a fainter grey, so the drawings stay soft without failing contrast. In the drawings teal marks the one thing to look at: the lit path in Fiada's map, the change Inkling's writer keeps, the rating SLSG ID just took, the check-in vidaRPM just saved and audit-logged, Keystone's recovery lines, Stilltype's weak pairs and caret, and the bird. Nothing else on the page is teal.
+Teal is the accent. It marks what reacts to you: links and nav turn teal on hover, the filled button turns teal on hover, and focus rings are teal. Drawing text is muted grey, which keeps 4.5:1 on the grey well in both themes. The quiet parts, Fiada's scattered dots and Stilltype's untyped words, are set in a light weight (300) rather than a fainter grey, so the drawings stay soft without failing contrast. In the drawings teal marks the one thing to look at: the lit path in Fiada's map, the change Inkling's writer keeps, the rating SLSG ID just took, the check-in vidaRPM just saved, Keystone's recovery lines, Stilltype's weak pairs and caret, and the bird. Nothing else on the page is teal.
 
 ## Sky scene
 

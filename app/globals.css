@@ -422,8 +422,11 @@ h2 {
 .tile-well .thumb-typing {
   font-size: min(17px, 9cqi);
 }
-/* A narrow well has no room for the latency note under the typing line; the dialog still shows it. */
-@container (max-width: 240px) {
+.tile-well .thumb-note:last-child {
+  font-size: min(11px, calc((100cqi - 20px) / (32 * 0.605)));
+}
+/* A narrow well would shrink the latency note under 10px; the dialog still shows it. */
+@container (max-width: 210px) {
   .thumb-note:last-child {
     display: none;
   }
@@ -708,7 +711,6 @@ h2 {
     display: none;
   }
   .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .tile-well {
