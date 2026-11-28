@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SkyScene } from "@/components/SkyScene";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Ledger, Monitor } from "@/components/ProjectLayouts";
 import { thumbnails } from "@/components/thumbnails";
 import { education, experience, links, projects, site, type Project } from "@/content/site";
 
@@ -77,7 +78,8 @@ function Entry({ title, href, rows, note }: { title: string; href?: string; rows
   );
 }
 
-export default function Page() {
+export default async function Page({ searchParams }: PageProps<"/">) {
+  const { layout } = await searchParams;
   return (
     <div className="page">
       <header className="top">
@@ -118,9 +120,13 @@ export default function Page() {
 
         <section id="projects" className="projects" aria-labelledby="built">
           <h2 id="built">Things I&apos;ve built</h2>
-          {projects.map((p) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}
+          {layout === "ledger" ? (
+            <Ledger flagship={<ProjectCard project={projects[0]} />} />
+          ) : layout === "monitor" ? (
+            <Monitor />
+          ) : (
+            projects.map((p) => <ProjectCard key={p.id} project={p} />)
+          )}
         </section>
 
         <section className="history" aria-label="Work and school">
