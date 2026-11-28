@@ -34,7 +34,7 @@ headers=$(curl -sS -D - -o "$OUT/index.html" "$URL/")
 for h in 'HTTP/1.1 200' 'x-nextjs-prerender: 1' 'x-opennext-cache: HIT'; do
   if grep -qi "^$h" <<<"$headers"; then echo "PASS / served static: $h"; else echo "FAIL / served static: no $h"; fails=$((fails + 1)); fi
 done
-if [ -f .next/BUILD_ID ] && grep -q "$(cat .next/BUILD_ID)" "$OUT/index.html"; then
+if [ -f .next/BUILD_ID ] && grep -qF -- "$(cat .next/BUILD_ID)" "$OUT/index.html"; then
   echo "PASS serves this checkout's build"
 else
   echo "FAIL serves this checkout's build: BUILD_ID not in the page"; fails=$((fails + 1))
