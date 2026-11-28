@@ -397,7 +397,7 @@ h2 {
   padding-inline: 10px;
 }
 .tile-well .thumb-note {
-  font-size: min(11px, 6.5cqi);
+  font-size: min(11px, calc((100cqi - 20px) / (24 * 0.605)));
 }
 .tile-well .thumb-typing {
   font-size: min(17px, 9cqi);
