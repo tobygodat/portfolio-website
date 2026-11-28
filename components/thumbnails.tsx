@@ -82,6 +82,16 @@ function Stilltype() {
   );
 }
 
+function Vidarpm() {
+  return (
+    <pre className="thumb-art thumb-vidarpm">
+      <span className="ink">check-in · demo patient</span>
+      {"\n─────────────────────────\nhow are you feeling?\n  ○ rough  ● okay  ○ good\nany new symptoms?\n  ● no     ○ yes\n─────────────────────────\n"}
+      <Hl>✓ saved · audit logged</Hl>
+    </pre>
+  );
+}
+
 /** One drawing per project, keyed by id so a new project fails to compile until it has one. */
 export const thumbnails: Record<Project["id"], () => ReactNode> = {
   fiada: Fiada,
@@ -89,4 +99,5 @@ export const thumbnails: Record<Project["id"], () => ReactNode> = {
   "slsg-id": SlsgId,
   keystone: Keystone,
   stilltype: Stilltype,
+  vidarpm: Vidarpm,
 };

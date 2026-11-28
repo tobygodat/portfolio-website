@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { thumbnails } from "@/components/thumbnails";
-import { projects, type Project } from "@/content/site";
+import { projectGroups, type Project } from "@/content/site";
 
 function Links({ project }: { project: Project }) {
   return project.links.map((l) =>
@@ -31,30 +31,35 @@ export function ProjectGrid() {
 
   return (
     <>
-      <ul className="tiles">
-        {projects.map((p) => {
-          const Thumb = thumbnails[p.id];
-          return (
-            <li key={p.id} className="tile">
-              <div className="thumb tile-well" aria-hidden="true">
-                <Thumb />
-              </div>
-              <div className="tile-body">
-                <h3 className="tile-name">
-                  <button type="button" aria-haspopup="dialog" onClick={(e) => show(p, e.currentTarget)}>
-                    {p.name}
-                  </button>
-                </h3>
-                <p className="tile-kind">{p.kind}</p>
-                {p.award && <p className="tile-award">{p.award}</p>}
-                <p className="tile-links">
-                  <Links project={p} />
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      {projectGroups.map((group) => (
+        <div key={group.title} className="group">
+          <h3 className="group-title">{group.title}</h3>
+          <ul className="tiles">
+            {group.projects.map((p) => {
+              const Thumb = thumbnails[p.id];
+              return (
+                <li key={p.id} className="tile">
+                  <div className="thumb tile-well" aria-hidden="true">
+                    <Thumb />
+                  </div>
+                  <div className="tile-body">
+                    <h4 className="tile-name">
+                      <button type="button" aria-haspopup="dialog" onClick={(e) => show(p, e.currentTarget)}>
+                        {p.name}
+                      </button>
+                    </h4>
+                    <p className="tile-kind">{p.kind}</p>
+                    {p.award && <p className="tile-award">{p.award}</p>}
+                    <p className="tile-links">
+                      <Links project={p} />
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
       {/* A click on the dialog element itself is a click on the backdrop; the content fills the box. */}
       <dialog
         ref={dialog}
