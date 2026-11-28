@@ -236,17 +236,28 @@ h2 {
   gap: 20px;
 }
 .projects > h2 {
-  margin-bottom: 4px;
+  margin-bottom: -4px;
   font-size: 26px;
   line-height: 1.2;
   letter-spacing: -0.035em;
 }
 
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.group-title {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
 .tiles {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 .tile {
@@ -259,8 +270,15 @@ h2 {
   border-radius: var(--radius);
   transition: border-color 120ms;
 }
-.tile:first-child {
-  grid-column: span 2;
+/* A group of two splits its row in half rather than leave a column empty. */
+.tiles:has(> .tile:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* Four across needs about 860px; below that the drawings would drop under 10px. */
+@media (max-width: 859px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (hover: hover) {
   .tile:hover {
@@ -366,7 +384,8 @@ h2 {
 }
 .thumb-keystone,
 .thumb-inkling,
-.thumb-slsg {
+.thumb-slsg,
+.thumb-vidarpm {
   font-size: 13px;
 }
 .thumb-keystone {
@@ -375,7 +394,8 @@ h2 {
 .thumb-inkling {
   --cols: 29;
 }
-.thumb-slsg {
+.thumb-slsg,
+.thumb-vidarpm {
   --cols: 25;
 }
 /* A tile's drawing shrinks to fit its widest line, so it is never clipped. Mono glyphs are 0.6em wide; the extra 0.005 covers fallback glyphs. */
@@ -402,8 +422,11 @@ h2 {
 .tile-well .thumb-typing {
   font-size: min(17px, 9cqi);
 }
-/* A narrow well has no room for the latency note under the typing line; the dialog still shows it. */
-@container (max-width: 240px) {
+.tile-well .thumb-note:last-child {
+  font-size: min(11px, calc((100cqi - 20px) / (32 * 0.605)));
+}
+/* A narrow well would shrink the latency note under 10px; the dialog still shows it. */
+@container (max-width: 210px) {
   .thumb-note:last-child {
     display: none;
   }
@@ -688,7 +711,6 @@ h2 {
     display: none;
   }
   .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .tile-well {
@@ -697,9 +719,6 @@ h2 {
   }
   .tile-well .thumb-art {
     --max: 11px;
-  }
-  .tile:first-child .thumb-fiada {
-    --max: 12px;
   }
   .tile-body {
     padding: 10px 12px 12px;
