@@ -13,7 +13,7 @@ export AGENT_BROWSER_DEFAULT_TIMEOUT=5000
 SESSION=verify-portfolio-$$
 ab() { agent-browser --session "$SESSION" "$@"; }
 trap 'ab close >/dev/null 2>&1' EXIT
-mkdir -p "$OUT"
+mkdir -p "$OUT" && OUT=$(cd "$OUT" && pwd)
 exec > >(tee "$OUT/check.log") 2>&1
 fails=0
 
@@ -26,6 +26,8 @@ check() {
     fails=$((fails + 1))
   fi
 }
+# agent-browser reads a relative path that starts with "." as a selector, so OUT is absolute.
+shot() { ab screenshot "$@" >/dev/null && [ -s "${@: -1}" ] || { echo "FAIL screenshot ${@: -1} not saved"; fails=$((fails + 1)); }; }
 
 echo "url $URL, evidence $OUT"
 headers=$(curl -sS -D - -o "$OUT/index.html" "$URL/")
@@ -61,7 +63,7 @@ for theme in light dark; do
     check "$tag work and school" "['work', 'school'].every(id => document.querySelector('#' + id + ' h2')?.textContent.toLowerCase() === id
       && document.querySelectorAll('#' + id + ' .entry').length > 0) || 'a column or its entries are missing'"
     check "$tag no sideways scroll" "$NO_SIDEWAYS"
-    ab screenshot --full "$OUT/$theme-$width-page.png" >/dev/null
+    shot --full "$OUT/$theme-$width-page.png"
 
     IFS=',' read -ra names <<<"$(sed -E 's/ \| /,/g; s/[^:,]+: //g; s/, /,/g' <<<"$EXPECT")"
     for name in "${names[@]}"; do
@@ -93,7 +95,7 @@ for theme in light dark; do
         if (r.left < 0 || r.right > innerWidth || d.scrollWidth > d.clientWidth) return 'dialog spans ' + Math.round(r.left) + '..' + Math.round(r.right) + ', scrollWidth ' + d.scrollWidth;
         return $NO_SIDEWAYS;
       })()"
-      ab screenshot "$OUT/$theme-$width-$(tr 'A-Z ' 'a-z-' <<<"$name").png" >/dev/null
+      shot "$OUT/$theme-$width-$(tr 'A-Z ' 'a-z-' <<<"$name").png"
       ab press Escape >/dev/null
       check "$tag $name Esc closes, focus returns" "!document.querySelector('dialog').open && document.activeElement?.textContent === '$name' || 'open ' + document.querySelector('dialog').open + ', focus on ' + document.activeElement?.outerHTML.slice(0, 60)"
     done
