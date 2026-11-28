@@ -9,6 +9,8 @@ export const site = {
   headline: "CS + Math @ Georgia Tech | Part-Time SWE @ WWT",
   /** Shown quietly under the headline. */
   place: "Atlanta and St. Louis",
+  /** Where Toby's head is lately, under the place. From his Notion notes on AI safety (Nov 2026). */
+  focus: "Lately I'm getting into AI safety, mostly interpretability and how we'd check research that AI does.",
   /** Browser tab and link previews. */
   description:
     "Toby Godat is a software engineer and math & computing student at Georgia Tech, building developer tools and full-stack products.",

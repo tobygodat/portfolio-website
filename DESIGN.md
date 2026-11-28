@@ -67,7 +67,7 @@ This records how the page looks today. It is a reference, not a rulebook. When t
 One centred column, up to 640px wide, with empty space on both sides. Everything stacks, in this order:
 
 1. A header row. Section links (projects, work, school) sit on the left and contact links (github, linkedin, x.com, email) on the right. Each link has 12px of block padding so the tap target is about 48px tall.
-2. The hero. Toby's name, his LinkedIn headline, "Atlanta and St. Louis", then two pill buttons, "Reach out" (email) and "See projects". The framed sky scene sits below as a band.
+2. The hero. Toby's name, his LinkedIn headline, "Atlanta and St. Louis" in muted grey, one first-person line about AI safety in body colour, then two pill buttons, "Reach out" (email) and "See projects". The framed sky scene sits below as a band.
 3. "Things I've built". Each project is a card with a drawing on a grey well across the top and the text below it. The text is a small grey line (kind, award if any, dates), the name, the summary, and a row of stack chips followed by the project's links. A name links to the project's first real link.
 4. Work, then School, below a hairline. A role shows its location once when consecutive positions share it.
 5. A footer with the last-updated date and the theme pill.

@@ -171,6 +171,9 @@ h1 {
 .place {
   color: var(--muted);
 }
+.focus {
+  max-width: 34em;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;

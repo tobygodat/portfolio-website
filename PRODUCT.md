@@ -44,6 +44,7 @@ Linked from resume, GitHub profile, and LinkedIn. Read once, quickly. Updated by
 - Structure (revised Nov 10 2026): one page at `/` with the hero, projects, then work and school side by side; `/projects`, `/experience`, and `/education` redirect to `#projects`, `#work`, and `#school`. The earlier Linux home-directory routes, tree nav, and typed shell session were removed.
 - Visual direction (Nov 10 2026): Toby picked a single-column, name-first page from a design canvas, set in Inter, with a light theme and a soft dark theme and a teal accent; it replaced the two-panel sidebar page. See DESIGN.md.
 - The hero line under the name is Toby's LinkedIn headline, verbatim: "CS + Math @ Georgia Tech | Part-Time SWE @ WWT". The quiet line under it is "Atlanta and St. Louis". The earlier About paragraphs are gone.
+- AI-safety line (added Nov 28 2026, Toby: "you can add ... ai safety line. pull from my writing in notion for inspo"): "Lately I'm getting into AI safety, mostly interpretability and how we'd check research that AI does." It sits under the place line. Sources in Notion: eudaimonia/recruiting/ai safety ("A question I'm interested in: if AI accelerates interpretability and alignment research, how can people verify the resulting work?"), the BlueDot unit 1 notes (Nov 16 2026: interested in mechanistic interpretability), and the Blue Dot AI Safety Career Advising Call notes (Nov 27 2026: primary interest is technical work, interpretability). It claims an interest only: no role, fellowship, course result or publication.
 
 ## Evidence on Hand
 
