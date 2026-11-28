@@ -143,6 +143,16 @@ h3 {
 .top-nav a:hover {
   color: var(--accent);
 }
+/* Seven links fit one row on a 375px phone at 13px with 10px gaps; narrower screens wrap. */
+@media (max-width: 639px) {
+  .top {
+    gap: 0 12px;
+    font-size: 13px;
+  }
+  .top-nav {
+    gap: 0 10px;
+  }
+}
 
 .hero {
   display: flex;
@@ -248,19 +258,23 @@ h2 {
 .thumb .ink {
   color: var(--ink);
 }
+/* Drawing text keeps 4.5:1 on the well; the quiet parts are drawn in a light weight instead of a faint colour. */
 .thumb-art {
   font: inherit;
   line-height: 20px;
+  color: var(--muted);
 }
 .thumb-fiada {
   font-size: 14px;
-  color: var(--faint);
+  font-weight: 300;
+}
+.thumb-fiada .hl {
+  font-weight: 500;
 }
 .thumb-keystone,
 .thumb-inkling,
 .thumb-slsg {
   font-size: 13px;
-  color: var(--quiet);
 }
 .thumb-stilltype {
   display: flex;
@@ -274,8 +288,12 @@ h2 {
 }
 .thumb-typing {
   font-size: 22px;
+  font-weight: 300;
   line-height: 1.5;
-  color: var(--dim);
+  color: var(--muted);
+}
+.thumb-typing .ink {
+  font-weight: 400;
 }
 .thumb-typing .pair {
   border-bottom: 2px solid var(--accent);

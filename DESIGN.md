@@ -86,7 +86,7 @@ Each theme is one table of tokens on `:root[data-theme="light"]` and `:root[data
 
 A script in the document head applies the saved theme or, without one, the system preference, before paint. The footer pill swaps it, saves the choice, and the swap is instant. The browser chrome colour follows the two grounds.
 
-Teal is the accent. It marks what reacts to you: links and nav turn teal on hover, the filled button turns teal on hover, and focus rings are teal. In the drawings it marks the one thing to look at: the lit path in Fiada's map, the change Inkling's writer keeps, the rating SLSG ID just took, Keystone's recovery lines, Stilltype's weak pairs and caret, and the bird. Nothing else is teal.
+Teal is the accent. It marks what reacts to you: links and nav turn teal on hover, the filled button turns teal on hover, and focus rings are teal. Drawing text is muted grey, which keeps 4.5:1 on the grey well in both themes. The quiet parts, Fiada's scattered dots and Stilltype's untyped words, are set in a light weight (300) rather than a fainter grey, so the drawings stay soft without failing contrast. In the drawings teal marks the one thing to look at: the lit path in Fiada's map, the change Inkling's writer keeps, the rating SLSG ID just took, Keystone's recovery lines, Stilltype's weak pairs and caret, and the bird. Nothing else on the page is teal.
 
 ## Sky scene
 
@@ -104,7 +104,7 @@ A shared link shows `app/opengraph-image.png`, 1200×630 on the light ground: th
 
 ## Phones
 
-Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The name scales down to 40px. At 390px wide nothing scrolls sideways. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
+Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The header links drop to 13px with 10px gaps, so all seven stay on one row down to a 375px phone; narrower screens wrap them to a second row. The name scales down to 40px. At 390px wide nothing scrolls sideways. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
 
 ## What was dropped
 
