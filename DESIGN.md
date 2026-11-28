@@ -36,7 +36,7 @@ colors:
   on-ink-dark: "#1c1c1f"
 typography:
   sans: "Inter through next/font with the optical size axis, features cv11 and ss01"
-  mono: "JetBrains Mono through next/font, for the scene and the project drawings"
+  mono: "JetBrains Mono 2.304, cut to the drawings' glyphs and loaded through next/font/local, for the scene and the project drawings"
   name: { fontSize: "52px, down to 40px on phones", fontWeight: 700, lineHeight: 1, letterSpacing: "-0.045em" }
   headline: { fontSize: "19px", fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.02em" }
   section: { fontSize: "26px", fontWeight: 600, lineHeight: 1.2, letterSpacing: "-0.035em" }
@@ -75,7 +75,7 @@ One centred column, up to 640px wide, with empty space on both sides. Everything
 4. Work, then School, below a hairline. A role shows its location once when consecutive positions share it.
 5. A footer with the last-updated date and the theme pill.
 
-A tile's drawing shrinks to fit its widest line, using the well's width in container query units and the line's character count (`--cols` on each drawing), so it is never clipped and stays centred. It is capped at 12px (14px for Fiada's dots), the size it shows at on a desktop.
+A tile's drawing shrinks to fit its widest line, using the well's width in container query units and the line's character count (`--cols` on each drawing), so it is never clipped and stays centred. It is capped at 12px (14px for Fiada's dots), the size it shows at on a desktop. The size leaves 1px per column spare, because Chromium on Linux rounds each glyph to a whole pixel.
 
 Copy lives in `content/site.ts`, and the project groups are its `projectGroups` list. Each project's drawing comes from the registry in `components/thumbnails.tsx`, keyed by project id, so a project without a drawing fails to compile.
 
@@ -83,7 +83,17 @@ Copy lives in `content/site.ts`, and the project groups are its `projectGroups` 
 
 Inter carries everything readable. The name is the largest thing on the page, so a skimmer reads it first, then the headline at 19px and 500. Section titles are 26px and 600, and project names are 20px. Body text is 16px, summaries are 15px with a looser 1.7 line height, and dates, kickers and coursework are muted.
 
-JetBrains Mono is only for drawings: the scene and the project thumbnails. Glyphs it lacks in the Latin subset, such as box-drawing lines and dots, fall back to the system monospace face.
+JetBrains Mono is only for drawings: the scene and the project thumbnails. The site loads its own cut of JetBrains Mono 2.304, `app/fonts/jetbrains-mono-drawings.woff2` (about 10 KB): printable ASCII plus the box-drawing, dot, arrow and check glyphs the drawings use, weights 300 to 500, with no ligatures, and its SIL Open Font License beside it in `app/fonts/OFL.txt`. Google's Latin subset has none of those glyphs, and next/font's default fallback is a size-adjusted Arial, so they used to render proportional and broke the columns, worst in Safari. The font has no fallback adjustment, so a glyph it lacks falls to the system monospace face. Every row of every drawing now measures exactly its character count times the advance in Chromium and WebKit. The font has no ↺, so Keystone's recovery line uses ↩.
+
+A drawing that needs a new glyph needs a new cut. Take `fonts/variable/JetBrainsMono[wght].ttf` from the 2.304 release and run fontTools:
+
+```sh
+fonttools varLib.instancer "JetBrainsMono[wght].ttf" wght=300:500 -o jbm.ttf
+pyftsubset jbm.ttf --unicodes=U+0020-007E --text="·→↩∘─│┌┐└┘├┤○●✓✗" --layout-features='' \
+  --no-hinting --desubroutinize --flavor=woff2 --output-file=app/fonts/jetbrains-mono-drawings.woff2
+```
+
+Tile notes never wrap: Chromium on Linux rounds each glyph to a whole pixel, which can make a note a few pixels wider than the width the tile sized it for.
 
 ## Colour
 

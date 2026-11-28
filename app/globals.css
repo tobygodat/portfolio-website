@@ -398,7 +398,7 @@ h2 {
 .thumb-vidarpm {
   --cols: 25;
 }
-/* A tile's drawing shrinks to fit its widest line, so it is never clipped. Mono glyphs are 0.6em wide; the extra 0.005 covers fallback glyphs. */
+/* A tile's drawing shrinks to fit its widest line, so it is never clipped. Mono glyphs are 0.6em wide, and the 1px per column covers browsers that round each glyph to a whole pixel. */
 .tile-well {
   container-type: inline-size;
   min-height: 0;
@@ -406,7 +406,7 @@ h2 {
   padding: 6px;
 }
 .tile-well .thumb-art {
-  font-size: min(var(--max, 12px), calc(100cqi / (var(--cols) * 0.605)));
+  font-size: min(var(--max, 12px), calc((100cqi / var(--cols) - 1px) / 0.6));
   line-height: 1.2;
 }
 .tile-well .thumb-fiada {
@@ -443,6 +443,7 @@ h2 {
 }
 .thumb-note {
   font-size: 12px;
+  white-space: nowrap;
   color: var(--muted);
 }
 .thumb-typing {
