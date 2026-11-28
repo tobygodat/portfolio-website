@@ -73,6 +73,11 @@ export type Project = {
   how: string;
   /** The dialog's "Highlights": numbers and notable details, one short line each. */
   highlights: string[];
+  /**
+   * A real screenshot for the dialog, at public/projects/<id>-light.avif and <id>-dark.avif (1280px wide).
+   * The dialog loads it only when it opens. SLSG ID and vidaRPM have none: one holds real player data, the other is a patient app.
+   */
+  shot?: { width: number; height: number; alt: string; caption: string };
   stack: string[];
   /** A link, or plain text when there is nothing to link to. */
   links: { label: string; href?: string }[];
@@ -103,6 +108,12 @@ export const projectGroups: ProjectGroup[] = [
           "Replacing SVG with Canvas cut mean zoom frame time from about 60 to 17\u00A0ms on a 13K-node Next.js map in benchmarks.",
           "Each link is marked evidenced or inferred, with a confidence and the lines of code behind it; inferred links are dotted.",
         ],
+        shot: {
+          width: 1280,
+          height: 800,
+          alt: "Fiada's map of the FastAPI full-stack template. The backend is open down to its routes, items.py is selected with its links drawn darker, and the side panel shows its generated summary, its layer and domain, and the routes it serves.",
+          caption: "The FastAPI full-stack template on fiada.tech, from the Fiada README.",
+        },
         stack: ["TypeScript", "React", "Fastify", "tree-sitter", "MCP"],
         links: [
           { label: "live app", href: "https://fiada.tech" },
@@ -123,6 +134,12 @@ export const projectGroups: ProjectGroup[] = [
           "Each accepted change is one undo step, and rejecting one is as quick as accepting it.",
           "The MCP server's seven tools only read; agents never change your library or drafts.",
         ],
+        shot: {
+          width: 1280,
+          height: 800,
+          alt: "Inkling's writing page on the Mac after an AI grammar pass. A bar reads Version 2, Claude, 1 of 3 accepted, with Back to draft and Accept the rest. Each change shows the old word struck out beside the new one with its own tick and cross, and one accepted change says kept, with Undo.",
+          caption: "A demo document, with the app's stand-in AI in place of Claude.",
+        },
         stack: ["Rust", "SwiftUI", "UniFFI", "Cloudflare Workers", "MCP"],
         links: [{ label: "github", href: "https://github.com/tobygodat/inkling" }],
       },
@@ -139,6 +156,12 @@ export const projectGroups: ProjectGroup[] = [
           "Each session has its own approval mode, from read only to full access, which Keystone hands to Codex and Claude Code as their own settings.",
           "Replies render as Markdown, with tables, code blocks and copy buttons.",
         ],
+        shot: {
+          width: 1280,
+          height: 682,
+          alt: "Keystone's main window. The sidebar lists three sessions under Needs action, two Claude Code and one Codex, and the selected session's reply renders Markdown with inline code, a Rust code block and a table of retry waits.",
+          caption: "Sample sessions from Keystone's scripted stand-in agents.",
+        },
         stack: ["Rust", "GPUI", "SQLite", "MCP"],
         links: [{ label: "github", href: "https://github.com/tobygodat/keystone" }],
       },
@@ -154,6 +177,12 @@ export const projectGroups: ProjectGroup[] = [
           "Rendering only the text near the cursor halved p95 keydown-to-paint latency from 64 to 32\u00A0ms in a Chromium benchmark.",
           "Every recommendation shows the evidence behind it, such as error counts, timing and sample size, and improvement is only claimed on unseen text.",
         ],
+        shot: {
+          width: 1280,
+          height: 401,
+          alt: "Stilltype's Train view after two practice runs. The queue's first entry is the letter pair er, and the page names it as the next drill with its cost in words per minute, how often it was missed, how often it comes up, and practice words such as there, under and flower.",
+          caption: "Two guest practice runs, typed by a script.",
+        },
         stack: ["TypeScript", "React", "Effect", "Supabase", "Cloudflare Workers"],
         links: [{ label: "live app", href: "https://stilltype.tobygodat.workers.dev" }],
       },
