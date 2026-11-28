@@ -235,7 +235,7 @@ h2 {
   flex-direction: column;
   gap: 20px;
 }
-.projects h2 {
+.projects > h2 {
   margin-bottom: 4px;
   font-size: 26px;
   line-height: 1.2;
@@ -313,8 +313,6 @@ h2 {
   color: var(--muted);
 }
 .tile-links {
-  position: relative;
-  z-index: 1;
   margin-top: auto;
   padding-top: 8px;
   display: flex;
@@ -327,6 +325,10 @@ h2 {
 .tile-links span {
   padding: 13px 0;
   margin: -11px 0;
+}
+.tile-links a {
+  position: relative;
+  z-index: 1;
 }
 .tile-links span {
   color: var(--muted);
@@ -395,14 +397,20 @@ h2 {
   padding-inline: 10px;
 }
 .tile-well .thumb-note {
-  font-size: 11px;
+  font-size: min(11px, 6.5cqi);
 }
 .tile-well .thumb-typing {
-  font-size: 17px;
+  font-size: min(17px, 9cqi);
+}
+/* A narrow well has no room for the latency note under the typing line; the dialog still shows it. */
+@container (max-width: 240px) {
+  .thumb-note:last-child {
+    display: none;
+  }
 }
 .tile-well .thumb-typing .caret {
-  height: 21px;
-  vertical-align: -4px;
+  height: 1.2em;
+  vertical-align: -0.2em;
 }
 .thumb-stilltype {
   display: flex;
@@ -693,12 +701,6 @@ h2 {
   .tile:first-child .thumb-fiada {
     --max: 12px;
   }
-  .tile-well .thumb-typing {
-    font-size: 15px;
-  }
-  .tile-well .thumb-note:last-child {
-    display: none;
-  }
   .tile-body {
     padding: 10px 12px 12px;
   }
@@ -709,7 +711,6 @@ h2 {
     font-size: 13px;
     color: var(--muted);
   }
-  .tile-body .tile-award,
   .tile-body .tile-links {
     display: none;
   }
