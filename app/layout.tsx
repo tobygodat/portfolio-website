@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -10,9 +11,14 @@ const sans = Inter({
   variable: "--font-sans",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+// JetBrains Mono 2.304 cut to printable ASCII plus the drawings' box, dot and check glyphs
+// (DESIGN.md has the command). Google's Latin subset lacks them, and a proportional
+// Arial fallback would ruin the columns, so missing glyphs fall to the system monospace.
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-drawings.woff2",
+  weight: "300 500",
   display: "swap",
+  adjustFontFallback: false,
   variable: "--font-mono",
 });
 

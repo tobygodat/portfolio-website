@@ -398,7 +398,7 @@ h2 {
 .thumb-vidarpm {
   --cols: 25;
 }
-/* A tile's drawing shrinks to fit its widest line, so it is never clipped. Mono glyphs are 0.6em wide; the extra 0.005 covers fallback glyphs. */
+/* A tile's drawing shrinks to fit its widest line, so it is never clipped. Mono glyphs are 0.6em wide, and the 1px per column covers browsers that round each glyph to a whole pixel. */
 .tile-well {
   container-type: inline-size;
   min-height: 0;
@@ -406,7 +406,7 @@ h2 {
   padding: 6px;
 }
 .tile-well .thumb-art {
-  font-size: min(var(--max, 12px), calc(100cqi / (var(--cols) * 0.605)));
+  font-size: min(var(--max, 12px), calc((100cqi / var(--cols) - 1px) / 0.6));
   line-height: 1.2;
 }
 .tile-well .thumb-fiada {
@@ -425,7 +425,7 @@ h2 {
 .tile-well .thumb-note:last-child {
   font-size: min(11px, calc((100cqi - 20px) / (32 * 0.605)));
 }
-/* A narrow well would shrink the latency note under 10px; the dialog still shows it. */
+/* A narrow well would shrink the latency note under 10px; the dialog's highlights still give the number. */
 @container (max-width: 210px) {
   .thumb-note:last-child {
     display: none;
@@ -443,6 +443,7 @@ h2 {
 }
 .thumb-note {
   font-size: 12px;
+  white-space: nowrap;
   color: var(--muted);
 }
 .thumb-typing {
@@ -494,7 +495,7 @@ h2 {
 .sheet {
   margin: auto;
   padding: 0;
-  width: min(560px, calc(100% - 32px));
+  width: min(680px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -533,6 +534,29 @@ h2 {
 .sheet-close:focus-visible {
   outline-offset: -6px;
 }
+/* Over a screenshot the bare × could sit on busy pixels, so it gets the card behind it. */
+.sheet-inner:has(.sheet-shot) .sheet-close {
+  top: 10px;
+  right: 10px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.sheet-shot {
+  padding: 24px 24px 12px;
+  background: var(--well);
+}
+.sheet-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.sheet-shot figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
 .sheet-body {
   padding: 20px 24px 24px;
   display: flex;
@@ -542,6 +566,25 @@ h2 {
 .sheet-title {
   font-size: 20px;
   line-height: 1.2;
+}
+.sheet-heading {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.highlights {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+}
+.highlights li::marker {
+  color: var(--muted);
 }
 .sheet-links {
   margin-top: 4px;
@@ -736,6 +779,9 @@ h2 {
   .sheet .thumb {
     min-height: 0;
     padding: 20px 12px;
+  }
+  .sheet-shot {
+    padding: 12px 12px 8px;
   }
   .sheet-body {
     padding: 18px 20px 20px;

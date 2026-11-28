@@ -36,7 +36,7 @@ colors:
   on-ink-dark: "#1c1c1f"
 typography:
   sans: "Inter through next/font with the optical size axis, features cv11 and ss01"
-  mono: "JetBrains Mono through next/font, for the scene and the project drawings"
+  mono: "JetBrains Mono 2.304, cut to the drawings' glyphs and loaded through next/font/local, for the scene and the project drawings"
   name: { fontSize: "52px, down to 40px on phones", fontWeight: 700, lineHeight: 1, letterSpacing: "-0.045em" }
   headline: { fontSize: "19px", fontWeight: 500, lineHeight: 1.4, letterSpacing: "-0.02em" }
   section: { fontSize: "26px", fontWeight: 600, lineHeight: 1.2, letterSpacing: "-0.035em" }
@@ -47,6 +47,7 @@ typography:
   entry-title: { fontSize: "16px", fontWeight: 600, letterSpacing: "-0.015em" }
   body: { fontSize: "16px", fontWeight: 400, lineHeight: 1.6 }
   summary: { fontSize: "15px", lineHeight: 1.7, letterSpacing: "-0.011em" }
+  dialog-heading: { fontSize: "14px", fontWeight: 600, color: "ink" }
   small: "14px nav, buttons and entry rows, 13px kicker, footer and chips"
   scene: { fontSize: "13px", lineHeight: "16px" }
 spacing:
@@ -71,11 +72,13 @@ One centred column, up to 640px wide, with empty space on both sides. Everything
 
 1. A header row. Section links (projects, work, school) sit on the left and contact links (github, linkedin, x.com, email) on the right. Each link has 12px of block padding so the tap target is about 48px tall.
 2. The hero. Toby's name, his LinkedIn headline, "Atlanta and St. Louis" in muted grey, Toby's LinkedIn bio about AI safety in body colour, kept in his lowercase, then two pill buttons, "Reach out" (email) and "See projects". The framed sky scene sits below as a band.
-3. "Things I've built", the one block wider than the column: up to 960px, centred, so all six projects and their drawings fit in one 1280×800 screen. The projects come in two groups, each under a small muted heading: "Personal projects" (Fiada, Inkling, Keystone, Stilltype) four across in one row, then "Built for teams" (SLSG ID, vidaRPM), where a group of two splits its row in half. So every row is full and no tile spans columns. Below 860px the tiles go two across, since four across would shrink the drawings under 10px. A tile has its drawing on a grey well across the top, then the name, the kind, the award if any, and the project's links. The whole tile is a button that opens a dialog with the full drawing, the kind, award and dates, the summary, the stack chips and the links. The links on a tile sit above that button, so they open without the dialog. The dialog takes focus, closes on Esc, the close button or a click on the backdrop, gives focus back to the tile, scrolls inside itself when it is taller than the screen, and holds the page still while open. It rises in over 180ms, or appears at once with reduced motion.
+3. "Things I've built", the one block wider than the column: up to 960px, centred, so all six projects and their drawings fit in one 1280×800 screen. The projects come in two groups, each under a small muted heading: "Personal projects" (Fiada, Inkling, Keystone, Stilltype) four across in one row, then "Built for teams" (SLSG ID, vidaRPM), where a group of two splits its row in half. So every row is full and no tile spans columns. Below 860px the tiles go two across, since four across would shrink the drawings under 10px. A tile has its drawing on a grey well across the top, then the name, the kind, the award if any, and the project's links. The kind is the tile's only description, a few plain words, so the grid stays quick to scan. The whole tile is a button that opens a dialog, 680px wide, that goes in depth: a real screenshot of the app on the grey well, with a one-line muted caption saying where it came from (or the full drawing, for SLSG ID and vidaRPM), the kind, award and dates, the title, a summary paragraph, "How it works" and "Highlights" under small ink headings (14px, 600), the stack chips and the links. The links on a tile sit above that button, so they open without the dialog. The dialog takes focus, closes on Esc, the close button or a click on the backdrop, gives focus back to the tile, scrolls inside itself when it is taller than the screen, and holds the page still while open. It rises in over 180ms, or appears at once with reduced motion.
 4. Work, then School, below a hairline. A role shows its location once when consecutive positions share it.
 5. A footer with the last-updated date and the theme pill.
 
-A tile's drawing shrinks to fit its widest line, using the well's width in container query units and the line's character count (`--cols` on each drawing), so it is never clipped and stays centred. It is capped at 12px (14px for Fiada's dots), the size it shows at on a desktop.
+A tile's drawing shrinks to fit its widest line, using the well's width in container query units and the line's character count (`--cols` on each drawing), so it is never clipped and stays centred. It is capped at 12px (14px for Fiada's dots), the size most drawings show at on a desktop. The size leaves 1px per column spare, because Chromium on Linux rounds each glyph to a whole pixel.
+
+The screenshots are 1280px-wide AVIFs in `public/projects/`, one for each theme (`<id>-light.avif`, `<id>-dark.avif`), 11 to 63 KB each. The dialog picks the one for the theme in use when it opens and renders the image only while open, so the first page load fetches none of them. They have a 1px border and 8px corners, and over a screenshot the close button sits on a card-coloured circle so it never lands on busy pixels.
 
 Copy lives in `content/site.ts`, and the project groups are its `projectGroups` list. Each project's drawing comes from the registry in `components/thumbnails.tsx`, keyed by project id, so a project without a drawing fails to compile.
 
@@ -83,7 +86,17 @@ Copy lives in `content/site.ts`, and the project groups are its `projectGroups` 
 
 Inter carries everything readable. The name is the largest thing on the page, so a skimmer reads it first, then the headline at 19px and 500. Section titles are 26px and 600, and project names are 20px. Body text is 16px, summaries are 15px with a looser 1.7 line height, and dates, kickers and coursework are muted.
 
-JetBrains Mono is only for drawings: the scene and the project thumbnails. Glyphs it lacks in the Latin subset, such as box-drawing lines and dots, fall back to the system monospace face.
+JetBrains Mono is only for drawings: the scene and the project thumbnails. The site loads its own cut of JetBrains Mono 2.304, `app/fonts/jetbrains-mono-drawings.woff2` (about 10 KB): printable ASCII plus the box-drawing, dot, arrow and check glyphs the drawings use, weights 300 to 500, with no ligatures, and its SIL Open Font License beside it in `app/fonts/OFL.txt`. Google's Latin subset has none of those glyphs, and next/font's default fallback is a size-adjusted Arial, so they used to render proportional and broke the columns, worst in Safari. The font has no fallback adjustment, so a glyph it lacks falls to the system monospace face. Every row of every drawing now measures exactly its character count times the advance in Chromium and WebKit. The font has no ↺, so Keystone's recovery line uses ↩.
+
+A drawing that needs a new glyph needs a new cut. Take `fonts/variable/JetBrainsMono[wght].ttf` from the 2.304 release and run fontTools:
+
+```sh
+fonttools varLib.instancer "JetBrainsMono[wght].ttf" wght=300:500 -o jbm.ttf
+pyftsubset jbm.ttf --unicodes=U+0020-007E --text="·→↩∘─│┌┐└┘├┤○●✓✗" --layout-features='' \
+  --no-hinting --desubroutinize --flavor=woff2 --output-file=app/fonts/jetbrains-mono-drawings.woff2
+```
+
+Tile notes never wrap: Chromium on Linux rounds each glyph to a whole pixel, which can make a note a few pixels wider than the width the tile sized it for.
 
 ## Colour
 
@@ -109,7 +122,7 @@ A shared link shows `app/opengraph-image.png`, 1200×630 on the light ground: th
 
 ## Phones
 
-Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The header links drop to 13px with 10px gaps, so all seven stay on one row down to a 375px phone; narrower screens wrap them to a second row. The name scales down to 40px. At 390px wide nothing scrolls sideways. The project grid is two across, so each group fills whole rows (two rows, then one) and all six tiles fit in one 390×844 screen after "See projects". Phone tiles show the drawing, the name, the kind and the award; the links move to the dialog. In the 2-across tiles the drawings shrink to about 9 to 11px, and Stilltype drops its latency note, which the dialog still shows. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
+Below 640px the scene is hidden so the projects come sooner, the side gutter is 16px, and the gap between blocks drops to 64px. The header links drop to 13px with 10px gaps, so all seven stay on one row down to a 375px phone; narrower screens wrap them to a second row. The name scales down to 40px. At 390px wide nothing scrolls sideways. The project grid is two across, so each group fills whole rows (two rows, then one) and all six tiles fit in one 390×844 screen after "See projects". Phone tiles show the drawing, the name, the kind and the award; the links move to the dialog. In the 2-across tiles the drawings shrink to about 8 to 11px, and Stilltype drops its latency note, which the dialog's highlights still give. The scene is also hidden in any window under 560px tall, such as a landscape phone, where the square would push the projects a full screen down.
 
 ## What was dropped
 

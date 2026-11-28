@@ -28,7 +28,7 @@ function Inkling() {
     <pre className="thumb-art thumb-inkling">
       {"inbox   library   "}
       <span className="ink">writing</span>
-      {"\n─────────────────────────\nthe rain came in sideways\noff the river, and the\ntown went [-still-]"}
+      {"\n─────────────────────────────\nthe rain came in sideways\noff the river, and the\ntown went [-still-]"}
       <Hl>{"{+quiet+}"}</Hl>
       {".\n\n        "}
       <Hl>✓ keep</Hl>
@@ -58,7 +58,7 @@ function Keystone() {
       {"    ○ waiting      │\n│ "}
       <span className="ink">mcp</span>
       {"      agents linked  │\n├─────────────────────────┤\n│ "}
-      <Hl>↺ recovered from log</Hl>
+      <Hl>↩ recovered from log</Hl>
       {"    │\n│ "}
       <Hl>✓ nothing resent</Hl>
       {"        │\n└─────────────────────────┘"}

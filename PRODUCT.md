@@ -71,6 +71,20 @@ Projects added Nov 28 2026 (not on the resume; sources named per fact):
 
 Project groups (Nov 28 2026, TOB-568): the projects split into "Personal projects" (Fiada, Inkling, Keystone, Stilltype) and "Built for teams" (SLSG ID, vidaRPM), Toby's option A. The groups are data in `content/site.ts` (`projectGroups`). The team group is not called "AI consulting", since neither project ships an AI feature.
 
+Brief tiles, deep dialogs (Nov 28 2026, TOB-572). Toby: "keep the blurb on the homepage simple and brief, and when clicked on it can go in depth." A tile shows only the project's kind; the dialog holds a summary, "How it works" and "Highlights". Sources for the dialog copy, beyond the facts above:
+- Fiada: the repo README (tree-sitter in WebAssembly for 12 languages, router mounts and URL templates, layers and domains, bring-your-own Anthropic or OpenAI key, Claude Code hooks and MCP read tools, evidenced and inferred links) and Notion eudaimonia/projects/fiada (the HackGT team of four; Toby owns it now).
+- Inkling: README, PRODUCT.md (the AI never changes the draft on its own; keys in the Keychain; optional sign-in), AGENTS.md and ADR 0007 (SwiftUI over the Rust core), docs/ARCHITECTURE.md (the MCP server's seven read-only tools; each accepted change is one undo step).
+- Keystone: README and PRODUCT.md (own CLIs and logins, the attention inbox, approval modes, Markdown replies, git and gh, never holds a credential) and Notion eudaimonia/projects/keystone (public MIT repo, the tGPUI fork, the SQLite event log, crash recovery). The repo is public, so the tile links to it.
+- Stilltype: README and PRODUCT.md (the play, find, drill and fresh-retest loop; the per-person learner that names a pair only on its evidence; Supabase sync; online races, the daily passage and the beginner path; the stack: React, TypeScript, Effect, Supabase, served from Cloudflare Workers) and docs/verification/2026-09-22-latency.md (64 to 32 ms).
+- SLSG ID and vidaRPM: only the facts above, regrouped; no new claims about usage or outcomes.
+
+Dialog screenshots (Nov 28 2026, TOB-572), each with no personal data:
+- Fiada: `docs/screenshots/map-light.png` and `map-dark.png` from the Fiada repo, the public FastAPI full-stack template on fiada.tech. Its sidebar shows Toby's public GitHub handle and repo names.
+- Inkling: the native SwiftUI Mac app rendered by the repo's snapshot suite (`apple/snap.sh mac`) on Toby's Mac, with a temporary data folder, the repo's demo seed and `INKLING_FAKE_AI=1`. The caption says the AI is a stand-in.
+- Keystone: a debug build on Toby's Mac with scratch state, empty provider homes and the repo's scripted fake providers; the reply text is sample text. The composer, whose model chip names the fake provider, is cropped out, and the caption says the sessions are samples.
+- Stilltype: the live app as a guest, after two 50-word runs typed by a script, on the Train view that names the pair it found. The caption says so.
+- SLSG ID and vidaRPM get no screenshot: one holds real player data, the other is a patient app. Their dialogs keep the drawing.
+
 Skills: Java, Python, TypeScript/JavaScript, SQL, C, HTML/CSS, SystemVerilog. React, Vue.js, AngularJS, Node.js, Grails, FastAPI. Git, Docker, GitHub Actions, Codefresh, AWS Amplify, Cloud Firestore, Vercel, Render.
 
 Absences (must not be fabricated): no photo supplied (the page has no photo slot); orbitOS repo is https://github.com/tobygodat/tobiOS (from local git remote); Baskr and CartWatch repo URLs unconfirmed; hobbies confirmed by Toby: philosophy, reading, discussing things with people (specific books, thinkers, or reading-group details NOT supplied; any named titles in fun-extras are labeled placeholders for Toby to replace); no motto, music, or travel facts supplied; no testimonials, press, or metrics beyond the resume.
