@@ -84,7 +84,7 @@ body:has(.sub-root) {
   border-radius: 3px;
 }
 
-.sub-root a {
+.sub-root :where(a) {
   color: var(--sub-ink);
   text-decoration-color: var(--sub-rule-strong);
   text-underline-offset: 4px;
@@ -95,7 +95,7 @@ body:has(.sub-root) {
     background-color 150ms ease;
 }
 
-.sub-root a:hover {
+.sub-root :where(a):hover {
   color: var(--sub-crimson);
   text-decoration-color: var(--sub-crimson);
 }
@@ -497,13 +497,13 @@ body:has(.sub-root) {
   color: var(--sub-crimson);
 }
 
-.sub-link-btn-primary {
+.sub-root .sub-link-btn-primary {
   background: var(--sub-ink);
   border-color: var(--sub-ink);
   color: var(--sub-on-ink);
 }
 
-.sub-link-btn-primary:hover {
+.sub-root .sub-link-btn-primary:hover {
   background: var(--sub-crimson);
   border-color: var(--sub-crimson);
   color: var(--sub-on-ink);
@@ -1874,17 +1874,17 @@ body:has(.sub-root) {
     text-decoration: none;
   }
 
-  .sub-pill-link-active {
+  .sub-root .sub-pill-link-active {
     color: var(--sub-on-ink);
     background: var(--sub-ink);
     border-color: var(--sub-ink);
   }
 
-  .sub-pill-link-active:hover {
+  .sub-root .sub-pill-link-active:hover {
     color: var(--sub-on-ink);
   }
 
-  .sub-pill-link-active .sub-pill-num {
+  .sub-root .sub-pill-link-active .sub-pill-num {
     color: var(--sub-on-ink);
     opacity: 0.78;
   }
