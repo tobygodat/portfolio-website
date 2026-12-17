@@ -8,4 +8,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+Linear: [Personal site](https://linear.app/tobygodat/project/personal-site-abba50b7fe69), team `TOB`. Planned and multi-session work starts from an issue there.
+
 To prove a change on the built site, follow `.claude/skills/verify-portfolio/SKILL.md`.
