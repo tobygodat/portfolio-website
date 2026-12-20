@@ -1,0 +1,1906 @@
+/* ==========================================================================
+   /mockups/dialectic — Nocturne / German Idealism Monograph & Salon
+   Strictly scoped with `.dia-` classes; zero leakage from or into globals.css
+   ========================================================================== */
+
+body:has([data-mockup-bleed]) {
+  padding: 0;
+}
+
+body:has([data-dialectic-edition="nocturne"]) {
+  background: #111619;
+  color: #cac4b8;
+}
+
+body:has([data-dialectic-edition="folio"]) {
+  background: #f5f1e8;
+  color: #2d363e;
+}
+
+.dia-root {
+  --dia-display: var(--font-dia-display), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --dia-serif: var(--font-dia-serif), "Newsreader", Georgia, serif;
+  --dia-mono: var(--font-dia-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --dia-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Default: Nocturne chiaroscuro */
+  --dia-ground: #111619;
+  --dia-surface: #192126;
+  --dia-surface-hover: #1f2930;
+  --dia-well: #141b1f;
+  --dia-rule: #28333a;
+  --dia-rule-strong: #3b4a54;
+  --dia-ink: #edeae2;
+  --dia-body: #cac4b8;
+  --dia-muted: #9a958b;
+  --dia-ember: #c86d4b;
+  --dia-ember-hi: #df8563;
+  --dia-ember-soft: rgba(200, 109, 75, 0.14);
+  --dia-gold: #b89b6a;
+  --dia-gold-ink: #c6ab7b;
+  --dia-gold-soft: rgba(184, 155, 106, 0.13);
+  --dia-plate-border: #313e46;
+  --dia-backdrop: rgba(8, 11, 13, 0.86);
+  --dia-nav-glass: rgba(17, 22, 25, 0.92);
+  --dia-on-accent: #111619;
+  color-scheme: dark;
+
+  min-height: 100dvh;
+  background: var(--dia-ground);
+  color: var(--dia-body);
+  font-family: var(--dia-serif);
+  font-size: 17px;
+  line-height: 1.68;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 0;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.dia-root[data-dialectic-edition="folio"] {
+  --dia-ground: #f5f1e8;
+  --dia-surface: #ece6da;
+  --dia-surface-hover: #e4ddcf;
+  --dia-well: #e6dfd2;
+  --dia-rule: #d3c9b8;
+  --dia-rule-strong: #b6a892;
+  --dia-ink: #192026;
+  --dia-body: #2d363e;
+  --dia-muted: #5a554c;
+  --dia-ember: #7e2f26;
+  --dia-ember-hi: #9b3a2f;
+  --dia-ember-soft: rgba(126, 47, 38, 0.1);
+  --dia-gold: #8e734a;
+  --dia-gold-ink: #6d5632;
+  --dia-gold-soft: rgba(142, 115, 74, 0.14);
+  --dia-plate-border: #c5b8a2;
+  --dia-backdrop: rgba(25, 32, 38, 0.64);
+  --dia-nav-glass: rgba(245, 241, 232, 0.94);
+  --dia-on-accent: #f5f1e8;
+  color-scheme: light;
+}
+
+/* Explicit overrides against app/globals.css leakage */
+.dia-root *,
+.dia-root *::before,
+.dia-root *::after {
+  box-sizing: border-box;
+}
+
+.dia-root ::selection {
+  background: var(--dia-ember-soft);
+  color: var(--dia-ink);
+}
+
+.dia-root :focus-visible {
+  outline: 2px solid var(--dia-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.dia-root a {
+  color: var(--dia-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--dia-rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 150ms ease,
+    text-decoration-color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.dia-root a:hover {
+  color: var(--dia-ember-hi);
+  text-decoration-color: var(--dia-ember);
+}
+
+.dia-root h1,
+.dia-root h2,
+.dia-root h3,
+.dia-root h4 {
+  color: var(--dia-ink);
+  font-family: var(--dia-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Top Monograph Header & Edition Switcher
+   ========================================================================== */
+
+.dia-topbar {
+  border-bottom: 1px solid var(--dia-rule);
+  background: var(--dia-ground);
+}
+
+.dia-topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.dia-topbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  min-width: 0;
+}
+
+.dia-back-link {
+  font-family: var(--dia-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--dia-gold-ink);
+  padding: 4px 0;
+}
+
+.dia-root a.dia-back-link {
+  color: var(--dia-gold-ink);
+  text-decoration: none;
+}
+
+.dia-root a.dia-back-link:hover {
+  color: var(--dia-ember-hi);
+  text-decoration: underline;
+  text-decoration-color: var(--dia-ember);
+}
+
+.dia-edition-stamp {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dia-muted);
+}
+
+.dia-edition-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--dia-surface);
+  border: 1px solid var(--dia-rule);
+  border-radius: 3px;
+  gap: 2px;
+}
+
+.dia-edition-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--dia-muted);
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  padding: 6px 11px;
+  border-radius: 2px;
+  cursor: pointer;
+  line-height: 1.1;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.dia-edition-btn:hover {
+  color: var(--dia-ink);
+}
+
+.dia-edition-btn[aria-pressed="true"] {
+  background: var(--dia-ground);
+  color: var(--dia-ink);
+  box-shadow: inset 0 0 0 1px var(--dia-rule-strong);
+}
+
+.dia-edition-btn[aria-pressed="true"]::before {
+  content: "§ ";
+  color: var(--dia-ember);
+}
+
+/* ==========================================================================
+   Mobile Sticky Horizontal § Pill Index (<900px)
+   ========================================================================== */
+
+.dia-mobile-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   Two-Column Critical-Edition Shell (>=900px)
+   ========================================================================== */
+
+.dia-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px 36px 0;
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* Left Floating Scholia Rail */
+.dia-rail {
+  position: sticky;
+  top: 28px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-right: 16px;
+  border-right: 1px solid var(--dia-rule);
+}
+
+.dia-rail-kicker {
+  font-family: var(--dia-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dia-rule);
+}
+
+.dia-rail-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dia-rail-link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 2px;
+  text-decoration: none;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+
+.dia-root a.dia-rail-link {
+  color: var(--dia-muted);
+  text-decoration: none;
+}
+
+.dia-root a.dia-rail-link:hover {
+  color: var(--dia-ink);
+  background: var(--dia-surface);
+  text-decoration: none;
+}
+
+.dia-rail-sigil {
+  font-family: var(--dia-display);
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dia-gold-ink);
+  min-width: 28px;
+  flex-shrink: 0;
+}
+
+.dia-rail-text {
+  font-family: var(--dia-serif);
+  font-size: 14px;
+}
+
+.dia-root a.dia-rail-link[data-active="true"] {
+  color: var(--dia-ink);
+  background: var(--dia-surface);
+}
+
+.dia-rail-link[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--dia-ember);
+}
+
+.dia-rail-link[data-active="true"] .dia-rail-sigil {
+  color: var(--dia-ember-hi);
+}
+
+.dia-rail-meta {
+  padding-top: 16px;
+  border-top: 1px solid var(--dia-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--dia-muted);
+}
+
+.dia-rail-monogram {
+  font-family: var(--dia-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--dia-gold-ink);
+}
+
+/* Main Monograph Column */
+.dia-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 84px;
+}
+
+.dia-section {
+  scroll-margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.dia-section + .dia-section {
+  padding-top: 56px;
+  border-top: 1px solid var(--dia-rule);
+}
+
+.dia-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dia-rubric {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dia-ember);
+}
+
+.dia-rubric-line {
+  width: 24px;
+  height: 1px;
+  background: var(--dia-gold);
+  flex-shrink: 0;
+}
+
+.dia-section-title {
+  font-size: clamp(30px, 4.2vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.dia-section-lead {
+  max-width: 64ch;
+  color: var(--dia-body);
+  font-size: 17px;
+  line-height: 1.68;
+}
+
+/* ==========================================================================
+   § I · Provenance (Hero & Framed Friedrich Plate I)
+   ========================================================================== */
+
+.dia-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.dia-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.dia-hero-kicker {
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-root h1.dia-name {
+  font-family: var(--dia-display);
+  font-size: clamp(46px, 6.4vw, 68px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--dia-ink);
+}
+
+.dia-headline {
+  font-family: var(--dia-serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--dia-ink);
+}
+
+.dia-place {
+  font-family: var(--dia-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--dia-muted);
+}
+
+.dia-epigraph {
+  margin-top: 6px;
+  padding: 18px 20px;
+  background: var(--dia-surface);
+  border: 1px solid var(--dia-rule);
+  border-left: 2px solid var(--dia-ember);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dia-epigraph-label {
+  font-family: var(--dia-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-epigraph-text {
+  max-width: 60ch;
+  font-family: var(--dia-serif);
+  font-size: 16.5px;
+  line-height: 1.66;
+  color: var(--dia-ink);
+}
+
+.dia-links-bar {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-family: var(--dia-mono);
+  font-size: 13px;
+}
+
+.dia-root a.dia-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0;
+  color: var(--dia-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--dia-rule-strong);
+  text-underline-offset: 5px;
+}
+
+.dia-root a.dia-ext-link:hover {
+  color: var(--dia-ember-hi);
+  text-decoration-color: var(--dia-ember);
+}
+
+.dia-ext-arrow {
+  color: var(--dia-gold-ink);
+  font-size: 12px;
+}
+
+/* Framed Museum Plates */
+.dia-plate {
+  margin: 0;
+  padding: 12px;
+  background: var(--dia-surface);
+  border: 1px solid var(--dia-plate-border);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dia-plate-frame {
+  position: relative;
+  border: 1px solid var(--dia-rule);
+  background: var(--dia-well);
+  overflow: hidden;
+}
+
+.dia-plate-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.dia-plate-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 2px 0;
+}
+
+.dia-plate-num {
+  font-family: var(--dia-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-plate-title {
+  font-family: var(--dia-display);
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: var(--dia-ink);
+}
+
+.dia-plate-credit {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dia-muted);
+}
+
+/* ==========================================================================
+   § II · Dialectic & Creed (Interactive Triad + Things I Believe)
+   ========================================================================== */
+
+.dia-apparatus {
+  background: var(--dia-surface);
+  border: 1px solid var(--dia-rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dia-axis-bar {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--dia-rule);
+  background: var(--dia-well);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.dia-axis-label {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-axis-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dia-axis-btn {
+  appearance: none;
+  border: 1px solid var(--dia-rule);
+  background: transparent;
+  color: var(--dia-muted);
+  font-family: var(--dia-mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.dia-axis-btn:hover {
+  color: var(--dia-ink);
+  border-color: var(--dia-rule-strong);
+}
+
+.dia-axis-btn[aria-pressed="true"] {
+  background: var(--dia-ember-soft);
+  border-color: var(--dia-ember);
+  color: var(--dia-ink);
+}
+
+.dia-stage-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--dia-rule);
+}
+
+.dia-stage-tab {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--dia-rule);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 14px 14px 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.dia-stage-tab:last-child {
+  border-right: 0;
+}
+
+.dia-stage-tab:hover {
+  background: var(--dia-surface-hover);
+}
+
+.dia-stage-tab[aria-selected="true"] {
+  background: var(--dia-ground);
+  border-bottom-color: var(--dia-ember);
+}
+
+.dia-stage-num {
+  font-family: var(--dia-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-stage-tab[aria-selected="true"] .dia-stage-num {
+  color: var(--dia-ember-hi);
+}
+
+.dia-stage-name {
+  font-family: var(--dia-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--dia-ink);
+}
+
+.dia-stage-role {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  color: var(--dia-muted);
+}
+
+.dia-stage-panel {
+  padding: 26px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dia-stage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.dia-stage-heading {
+  font-size: clamp(24px, 3.2vw, 30px);
+  line-height: 1.18;
+}
+
+.dia-stage-work {
+  font-family: var(--dia-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--dia-gold-ink);
+}
+
+.dia-stage-epigraph {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--dia-gold);
+  font-family: var(--dia-display);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--dia-ink);
+  max-width: 58ch;
+}
+
+.dia-stage-thesis {
+  max-width: 64ch;
+  color: var(--dia-body);
+  font-size: 16.5px;
+}
+
+.dia-axis-callout {
+  padding: 16px 18px;
+  background: var(--dia-well);
+  border: 1px solid var(--dia-rule);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dia-axis-callout-kicker {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dia-ember);
+}
+
+.dia-axis-callout-prop {
+  font-family: var(--dia-serif);
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--dia-ink);
+}
+
+.dia-axis-callout-body {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--dia-body);
+  max-width: 62ch;
+}
+
+.dia-triad-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--dia-rule);
+}
+
+.dia-triad-cell {
+  padding: 12px 14px;
+  background: var(--dia-ground);
+  border: 1px solid var(--dia-rule);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dia-triad-tag {
+  font-family: var(--dia-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-triad-cell[data-highlight="true"] {
+  border-color: var(--dia-ember);
+}
+
+.dia-triad-cell[data-highlight="true"] .dia-triad-tag {
+  color: var(--dia-ember-hi);
+}
+
+.dia-triad-copy {
+  font-size: 14px;
+  line-height: 1.54;
+  color: var(--dia-body);
+}
+
+.dia-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dia-rule);
+}
+
+.dia-step-btn {
+  appearance: none;
+  border: 1px solid var(--dia-rule-strong);
+  background: transparent;
+  color: var(--dia-ink);
+  font-family: var(--dia-mono);
+  font-size: 12px;
+  padding: 7px 13px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.dia-step-btn:hover {
+  border-color: var(--dia-ember);
+  color: var(--dia-ember-hi);
+  background: var(--dia-well);
+}
+
+.dia-step-count {
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  color: var(--dia-muted);
+}
+
+/* Things I Believe + Plate II Diptych */
+.dia-creed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.dia-creed-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dia-subhead-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.dia-subhead {
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.dia-subhead-hint {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--dia-muted);
+}
+
+.dia-belief-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--dia-rule);
+}
+
+.dia-belief-item {
+  border-bottom: 1px solid var(--dia-rule);
+}
+
+.dia-belief-trigger {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 15px 6px;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  transition: background-color 150ms ease;
+}
+
+.dia-belief-trigger:hover {
+  background: var(--dia-surface);
+}
+
+.dia-belief-num {
+  font-family: var(--dia-display);
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dia-gold-ink);
+}
+
+.dia-belief-statement {
+  font-family: var(--dia-serif);
+  font-size: 16.5px;
+  line-height: 1.48;
+  color: var(--dia-ink);
+}
+
+.dia-belief-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  color: var(--dia-muted);
+  white-space: nowrap;
+}
+
+.dia-belief-toggle-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--dia-rule-strong);
+  border-radius: 2px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--dia-gold-ink);
+}
+
+.dia-belief-trigger[aria-expanded="true"] .dia-belief-toggle-mark {
+  border-color: var(--dia-ember);
+  color: var(--dia-ember-hi);
+  background: var(--dia-ember-soft);
+}
+
+.dia-belief-scholium {
+  padding: 0 12px 16px 46px;
+  font-size: 15.5px;
+  line-height: 1.64;
+  color: var(--dia-body);
+  max-width: 60ch;
+}
+
+.dia-belief-scholium-tag {
+  font-family: var(--dia-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dia-ember);
+  margin-right: 8px;
+}
+
+/* ==========================================================================
+   § III · Works & Instruments (Critical-Edition Catalogue)
+   ========================================================================== */
+
+.dia-catalog-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dia-catalog-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dia-rule);
+}
+
+.dia-catalog-group-title {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.dia-catalog-group-index {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-catalog-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dia-folio-card {
+  position: relative;
+  background: var(--dia-surface);
+  border: 1px solid var(--dia-rule);
+  border-radius: 2px;
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.dia-folio-card:hover {
+  border-color: var(--dia-gold);
+  background: var(--dia-surface-hover);
+}
+
+.dia-folio-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  color: var(--dia-muted);
+}
+
+.dia-folio-id {
+  color: var(--dia-gold-ink);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dia-folio-title {
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.dia-folio-open-btn {
+  all: unset;
+  cursor: pointer;
+  color: inherit;
+}
+
+.dia-folio-open-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+}
+
+.dia-folio-open-btn:focus-visible {
+  outline: none;
+}
+
+.dia-folio-open-btn:focus-visible::after {
+  outline: 2px solid var(--dia-gold);
+  outline-offset: -2px;
+}
+
+.dia-folio-card:hover .dia-folio-title {
+  color: var(--dia-ember-hi);
+}
+
+.dia-folio-kind {
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--dia-body);
+}
+
+.dia-folio-award {
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--dia-ember);
+}
+
+.dia-folio-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.dia-stack-tag {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 4px 8px;
+  background: var(--dia-well);
+  border: 1px solid var(--dia-rule);
+  border-radius: 2px;
+  color: var(--dia-muted);
+}
+
+.dia-folio-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--dia-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-family: var(--dia-mono);
+  font-size: 12px;
+}
+
+.dia-folio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+
+.dia-folio-links a {
+  position: relative;
+  z-index: 1;
+  padding: 4px 0;
+}
+
+.dia-folio-status {
+  color: var(--dia-muted);
+}
+
+.dia-folio-inspect {
+  color: var(--dia-gold-ink);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+.dia-folio-card:hover .dia-folio-inspect {
+  color: var(--dia-ember-hi);
+}
+
+/* ==========================================================================
+   Native <dialog> Critical-Edition Folio Sheet
+   ========================================================================== */
+
+:root:has(.dia-dialog[open]) {
+  overflow: hidden;
+}
+
+.dia-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(720px, calc(100% - 24px));
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--dia-surface);
+  color: var(--dia-body);
+  border: 1px solid var(--dia-rule-strong);
+  border-radius: 2px;
+  font-family: var(--dia-serif);
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  transition:
+    opacity 200ms var(--dia-ease),
+    transform 200ms var(--dia-ease),
+    overlay 200ms var(--dia-ease) allow-discrete,
+    display 200ms var(--dia-ease) allow-discrete;
+}
+
+.dia-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .dia-dialog[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+.dia-dialog::backdrop {
+  background: var(--dia-backdrop);
+  opacity: 0;
+  transition:
+    opacity 200ms var(--dia-ease),
+    overlay 200ms var(--dia-ease) allow-discrete,
+    display 200ms var(--dia-ease) allow-discrete;
+}
+
+.dia-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .dia-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.dia-dialog-inner {
+  position: relative;
+}
+
+.dia-dialog-headbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 12px 24px;
+  border-bottom: 1px solid var(--dia-rule);
+  background: var(--dia-well);
+}
+
+.dia-dialog-folio-label {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-dialog-close {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dia-rule-strong);
+  border-radius: 2px;
+  background: var(--dia-surface);
+  color: var(--dia-ink);
+  font-family: var(--dia-mono);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.dia-dialog-close:hover {
+  color: var(--dia-ember-hi);
+  border-color: var(--dia-ember);
+  background: var(--dia-ground);
+}
+
+.dia-dialog-media {
+  margin: 0;
+  padding: 20px 24px 16px;
+  background: var(--dia-ground);
+  border-bottom: 1px solid var(--dia-rule);
+}
+
+.dia-dialog-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--dia-rule-strong);
+  border-radius: 2px;
+}
+
+.dia-dialog-media figcaption {
+  margin-top: 10px;
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--dia-muted);
+}
+
+/* Bespoke Typographic Architectural Plates for SLSG ID & vidaRPM */
+.dia-arch-plate {
+  padding: 20px;
+  background: var(--dia-surface);
+  border: 1px solid var(--dia-rule-strong);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dia-arch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--dia-rule);
+}
+
+.dia-arch-title {
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-arch-badge {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid var(--dia-ember);
+  color: var(--dia-ember-hi);
+  border-radius: 2px;
+}
+
+.dia-arch-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dia-arch-node {
+  padding: 12px;
+  background: var(--dia-well);
+  border: 1px solid var(--dia-rule);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dia-arch-node-step {
+  font-family: var(--dia-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dia-ember);
+}
+
+.dia-arch-node-name {
+  font-family: var(--dia-serif);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--dia-ink);
+}
+
+.dia-arch-node-detail {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--dia-muted);
+}
+
+.dia-arch-footnote {
+  font-family: var(--dia-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--dia-muted);
+}
+
+.dia-dialog-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dia-dialog-kicker {
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  color: var(--dia-muted);
+}
+
+.dia-dialog-title {
+  font-size: clamp(28px, 4vw, 34px);
+  line-height: 1.12;
+}
+
+.dia-dialog-prose {
+  font-size: 16px;
+  line-height: 1.66;
+  color: var(--dia-body);
+  max-width: 62ch;
+}
+
+.dia-dialog-subhead {
+  margin-top: 6px;
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-dialog-list {
+  padding-left: 18px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--dia-body);
+}
+
+.dia-dialog-list li::marker {
+  color: var(--dia-ember);
+}
+
+.dia-dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 6px;
+  font-family: var(--dia-mono);
+  font-size: 13px;
+}
+
+.dia-dialog-nav {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--dia-rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dia-dialog-nav-btn {
+  appearance: none;
+  border: 1px solid var(--dia-rule);
+  background: var(--dia-well);
+  color: var(--dia-ink);
+  font-family: var(--dia-mono);
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.dia-dialog-nav-btn:hover {
+  border-color: var(--dia-ember);
+  color: var(--dia-ember-hi);
+}
+
+.dia-dialog-count {
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  color: var(--dia-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   § IV · Disputations & Working Notes
+   ========================================================================== */
+
+.dia-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dia-note-card {
+  background: var(--dia-surface);
+  border: 1px solid var(--dia-rule);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.dia-note-card[data-open="true"] {
+  border-color: var(--dia-gold);
+}
+
+.dia-note-trigger {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 20px 22px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color 150ms ease;
+}
+
+.dia-note-trigger:hover {
+  background: var(--dia-surface-hover);
+}
+
+.dia-note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+}
+
+.dia-note-folio {
+  color: var(--dia-gold-ink);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dia-note-tag {
+  color: var(--dia-ember);
+}
+
+.dia-note-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dia-note-title {
+  font-family: var(--dia-display);
+  font-size: clamp(22px, 2.8vw, 27px);
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--dia-ink);
+}
+
+.dia-note-caret {
+  flex-shrink: 0;
+  font-family: var(--dia-mono);
+  font-size: 12px;
+  color: var(--dia-gold-ink);
+}
+
+.dia-note-abstract {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--dia-body);
+  max-width: 64ch;
+}
+
+.dia-note-drawer {
+  padding: 0 22px 22px;
+  border-top: 1px solid var(--dia-rule);
+  background: var(--dia-ground);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+  gap: 24px;
+}
+
+.dia-note-prose {
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--dia-body);
+  max-width: 60ch;
+}
+
+.dia-note-marginalia {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--dia-surface);
+  border: 1px solid var(--dia-rule);
+  border-left: 2px solid var(--dia-gold);
+  border-radius: 2px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dia-marginalia-label {
+  font-family: var(--dia-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+}
+
+.dia-marginalia-text {
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--dia-body);
+}
+
+.dia-marginalia-question {
+  font-family: var(--dia-display);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.42;
+  color: var(--dia-ink);
+}
+
+/* ==========================================================================
+   § V · Vita & Colophon
+   ========================================================================== */
+
+.dia-vita-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.dia-vita-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.dia-vita-col-title {
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dia-gold-ink);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--dia-rule);
+}
+
+.dia-vita-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--dia-rule);
+}
+
+.dia-vita-entry:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dia-vita-org {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.dia-vita-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--dia-body);
+}
+
+.dia-vita-when {
+  font-family: var(--dia-mono);
+  font-size: 12px;
+  color: var(--dia-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dia-vita-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dia-ember);
+  flex-shrink: 0;
+}
+
+.dia-vita-note {
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--dia-muted);
+}
+
+/* Colophon Footer (leaves 88px+ bottom clearance for @hub switcher pill) */
+.dia-colophon {
+  margin-top: 24px;
+  padding: 28px 0 96px;
+  border-top: 1px solid var(--dia-rule-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dia-colophon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.dia-colophon-note {
+  font-family: var(--dia-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--dia-muted);
+}
+
+.dia-colophon-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  font-family: var(--dia-mono);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dia-root,
+  .dia-dialog,
+  .dia-dialog::backdrop,
+  .dia-folio-card,
+  .dia-edition-btn,
+  .dia-axis-btn,
+  .dia-step-btn {
+    transition: none;
+  }
+
+  .dia-dialog {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (<900px Mobile & Tablet)
+   ========================================================================== */
+
+@media (max-width: 899px) {
+  .dia-topbar-inner {
+    padding: 12px 16px;
+  }
+
+  .dia-edition-stamp {
+    display: none;
+  }
+
+  .dia-mobile-nav {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--dia-nav-glass);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--dia-rule);
+    padding: 8px 16px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dia-mobile-pill {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 6px;
+    border: 1px solid var(--dia-rule);
+    border-radius: 2px;
+    font-family: var(--dia-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .dia-root a.dia-mobile-pill {
+    color: var(--dia-muted);
+    text-decoration: none;
+    background: var(--dia-surface);
+  }
+
+  .dia-root a.dia-mobile-pill[data-active="true"] {
+    color: var(--dia-ink);
+    border-color: var(--dia-ember);
+    background: var(--dia-ember-soft);
+  }
+
+  .dia-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 28px 16px 0;
+  }
+
+  .dia-rail {
+    display: none;
+  }
+
+  .dia-main {
+    gap: 64px;
+  }
+
+  .dia-section {
+    scroll-margin-top: 64px;
+  }
+
+  .dia-section + .dia-section {
+    padding-top: 44px;
+  }
+
+  .dia-hero-grid,
+  .dia-creed-layout,
+  .dia-vita-grid,
+  .dia-note-drawer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .dia-stage-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dia-stage-tab:nth-child(2) {
+    border-right: 0;
+  }
+
+  .dia-stage-tab:nth-child(1),
+  .dia-stage-tab:nth-child(2) {
+    border-bottom: 1px solid var(--dia-rule);
+  }
+
+  .dia-triad-strip,
+  .dia-catalog-grid,
+  .dia-arch-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dia-stage-panel {
+    padding: 20px 16px 18px;
+  }
+
+  .dia-axis-bar {
+    padding: 14px 16px;
+  }
+
+  .dia-belief-trigger {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 14px 4px;
+  }
+
+  .dia-belief-meta-rubric {
+    display: none;
+  }
+
+  .dia-belief-scholium {
+    padding: 0 6px 14px 38px;
+  }
+
+  .dia-note-trigger {
+    padding: 16px;
+  }
+
+  .dia-note-drawer {
+    padding: 0 16px 18px;
+    gap: 16px;
+  }
+
+  .dia-note-marginalia {
+    margin-top: 0;
+  }
+
+  .dia-dialog-headbar {
+    padding: 10px 12px 10px 16px;
+  }
+
+  .dia-dialog-media {
+    padding: 14px 16px 12px;
+  }
+
+  .dia-dialog-body {
+    padding: 18px 16px 20px;
+  }
+
+  .dia-dialog-nav {
+    flex-wrap: wrap;
+  }
+}
