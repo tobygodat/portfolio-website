@@ -9,7 +9,7 @@ Everything visible lives in [`content/site.ts`](content/site.ts): name, headline
 - **Projects:** each needs an `id`, and `components/thumbnails.tsx` needs a drawing for that id or the build fails. The tile shows only `kind`; the dialog shows `summary`, `how` and `highlights`, so keep `kind` to a few words and put the depth in the dialog fields.
 - **Project links:** add `{ label, href }` entries to a project's `links` array once the repos are public.
 
-- **Link preview:** `app/opengraph-image.png` repeats the name, headline and place. Regenerate it from `docs/og-image.html` when they change (see DESIGN.md).
+- **Link preview:** `app/opengraph-image.png` repeats the name, headline and place. Regenerate it from `docs/og-image.html` when they change.
 
 ## Run
 
@@ -22,4 +22,4 @@ npm run dev
 
 ## Design
 
-`DESIGN.md` records the current look (tokens, type, spacing, layout). `PRODUCT.md` records product facts and decisions.
+`DESIGN.md` records the design rules. `PRODUCT.md` records product facts, their sources and decisions.

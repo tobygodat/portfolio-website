@@ -6,17 +6,13 @@
 
 web
 
-## Stack
-
-Next.js / React (user's choice). Static export is fine; no server features required. Deployed to Cloudflare Workers via OpenNext (wrangler.jsonc, open-next.config.ts).
-
 ## Users
 
 Recruiters, hiring managers, and engineers who land here from Toby's GitHub, LinkedIn, or resume link. They arrive with a specific question: "who is this person, what have they actually built, and are they worth a conversation?" They skim on a laptop, sometimes on a phone from a LinkedIn tap. A second audience is friends and peers who want the personal side.
 
 ## Product Purpose
 
-A personal portfolio for Toby Godat: a single-page site that introduces Toby, shows real experience and projects, and points visitors to GitHub, LinkedIn, email, and the resume. Success is a visitor forming a clear, favorable picture in under a minute and clicking through to one of those destinations.
+A personal portfolio for Toby Godat: a single-page site that introduces Toby, shows real experience and projects, and points visitors to GitHub, LinkedIn, X, and email. Success is a visitor forming a clear, favorable picture in under a minute and clicking through to one of those destinations.
 
 ## Positioning
 
@@ -34,7 +30,7 @@ Linked from resume, GitHub profile, and LinkedIn. Read once, quickly. Updated by
 - Fiada's first link is its live app, fiada.tech (restored Nov 28 2026 once the site was back up).
 - Dark mode is welcome (the reference has it) but not required.
 - No CMS, no backend, no analytics required.
-- Link previews (Nov 28 2026): the canonical address is https://tobygodat.com. The page sets og and twitter tags (summary_large_image) with a static 1200×630 image, and serves a static sitemap.xml and robots.txt. Cloudflare's managed robots.txt prepends its content-signal comments in front of the origin's file on the live site; the origin file only allows everything and names the sitemap.
+- Cloudflare's managed robots.txt prepends its content-signal comments in front of the origin's file on the live site.
 
 ## Brand Commitments
 
@@ -42,10 +38,8 @@ Linked from resume, GitHub profile, and LinkedIn. Read once, quickly. Updated by
 - Voice: casual, first person, lowercase-friendly, like andrewvu.me. Not corporate.
 - Reference the user liked at the start: https://andrewvu.me/ (single column, dark mode toggle). Binding as spirit only; its boxed sections and chip buttons were dropped on Sep 17 2026.
 - Hobbies (philosophy, reading, discussing things with people) are confirmed facts but Toby chose to leave them off the site for now.
-- Structure (revised Nov 10 2026): one page at `/` with the hero, projects, then work and school side by side; `/projects`, `/experience`, and `/education` redirect to `#projects`, `#work`, and `#school`. The earlier Linux home-directory routes, tree nav, and typed shell session were removed.
-- Visual direction (Nov 10 2026): Toby picked a single-column, name-first page from a design canvas, set in Inter, with a light theme and a soft dark theme and a teal accent; it replaced the two-panel sidebar page. See DESIGN.md.
-- The hero line under the name is Toby's LinkedIn headline, verbatim: "CS + Math @ Georgia Tech | Part-Time SWE @ WWT". The quiet line under it is "Atlanta and St. Louis". The earlier About paragraphs are gone.
-- AI-safety line, under the place line: Toby's LinkedIn bio, copied verbatim in his lowercase at his request on Nov 28 2026 ("copy what i said directly as an add-on to my linkedin bio"): "right now, i believe ai safety is the most pivotal issue humanity has and ever will face. i'm focused on mechanistic interpretability, CoT monitoring, and how we can build an abundant future that's kind to humans." The only edit is dropping a doubled "issue" ("humanity issue has"). It replaces the earlier dictated and Notion-sourced lines. Keep his lowercase and "CoT".
+- The hero line under the name is Toby's LinkedIn headline, verbatim.
+- The AI-safety line is Toby's LinkedIn bio, copied verbatim at his request on Nov 28 2026. The only edit drops a doubled "issue". Keep his lowercase and "CoT".
 
 ## Evidence on Hand
 
@@ -63,7 +57,7 @@ Projects:
 - CartWatch, HackGT 12, Sep 2025. React, Python, AWS Amplify, Cloud Firestore. Financial insights app + Chrome extension in 36 hours, 4-person team; P10/P50/P90 balance projections from 1,000-run Monte Carlo simulations on Capital One Nessie API data.
 - orbitOS, Sep 2026. React, TypeScript, Python, Supabase. Deployed productivity app: editable weekly Google Calendar view + in-app Google Drive PDF reader; Supabase Postgres + Vercel serverless.
 
-Projects added Nov 28 2026 (not on the resume; sources named per fact):
+Projects added Nov 28 2026 (not on the resume; sources named per fact). The Inkling and Stilltype files cited below (PRODUCT.md, `docs/`) were removed from those repos on Dec 3 2026 and remain in their git history:
 - Inkling, Nov 2026 – present. Reading and writing app for Mac and iPhone: saved articles (the Worker files them in the Queue), newsletters and RSS feeds (the Inbox), a Library of EPUBs and PDFs with selectable text (scanned PDFs are refused), and a writing page where bring-your-own-key AI (Claude, Gemini, ChatGPT) proposes changes accepted or rejected one at a time. Native SwiftUI app over a Rust core through UniFFI (ADR 0007), a Cloudflare Worker for sync, an MCP server for agents. Sources: github.com/tobygodat/inkling (public; README, PRODUCT.md, docs/ARCHITECTURE.md), Linear project Inkling (started Nov 11 2026), Notion eudaimonia/projects/inkling. "Inkling" is a working name.
 - SLSG ID, Nov 2026 – present. Installable phone PWA for St. Louis Scott Gallagher staff: pitchside ratings, coach ratings and evaluations scoped to each coach's assigned teams and groups, 2027/28 team builder, offline edit queue. Ratings and team plans sync to the club's 2026-27 Google Sheets through a Cloudflare Worker; full evaluations live in Cloudflare KV. The 2,000+ players and the 165-column sheet are the MO Boys division's numbers from TOB-552, which Toby wrote. The open PR #1 widens the app to all four divisions and calls it a replacement for 14 Glide apps, so the card says only "separate Glide apps" and "built to replace" until it ships. Stack from the repo README: React, Effect, TypeScript, Vite, Cloudflare Workers. The repo (tobygodat/slsg-migration) is private and slsg.tobygodat.com sits behind Cloudflare Access, so the card shows "staff-only app" and "private repo" as plain text. Sources: Linear project SLSG ID and TOB-552, Notion eudaimonia/projects/SLSG spreadsheet migration.
 
@@ -91,9 +85,9 @@ Absences (must not be fabricated): no photo supplied (the page has no photo slot
 
 ## Product Principles
 
-- Real work first: every experience and project entry is a resume fact, stated plainly, with numbers where the resume has them.
+- Real work first: every experience and project entry is a fact from the resume or a source named above, stated plainly, with numbers where the resume has them.
 - Personal, not corporate: first-person voice, small jokes allowed, no buzzword bios.
-- One page, one scroll: everything findable within seconds; links to GitHub, LinkedIn, email, resume always within reach.
+- One page, one scroll: everything findable within seconds; links to GitHub, LinkedIn, X, and email always within reach.
 - Easy to keep alive: content in editable data files so the site does not rot after the next internship.
 - Fast and light: static, no tracking, works on a phone from a LinkedIn tap.
 
