@@ -5,7 +5,7 @@ description: Prove a change to tobygodat.com, this repo's one-page Next.js site 
 
 # Verify the portfolio site
 
-This proves the real artifact: the OpenNext worker that deploys, served by wrangler, not `next dev`. A full run takes about two minutes.
+This proves the real artifact: the OpenNext worker that deploys, served by wrangler, not `next dev`. A full run takes about ten seconds.
 
 ## Launch
 

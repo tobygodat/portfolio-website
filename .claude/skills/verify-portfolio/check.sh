@@ -12,7 +12,8 @@ SHOTS=' Fiada Inkling Keystone Stilltype '
 export AGENT_BROWSER_DEFAULT_TIMEOUT=5000
 SESSION=verify-portfolio-$$
 ab() { agent-browser --session "$SESSION" "$@"; }
-trap 'ab close >/dev/null 2>&1' EXIT
+parts=$(mktemp -d)
+trap 'rm -rf "$parts"' EXIT
 mkdir -p "$OUT" && OUT=$(cd "$OUT" && pwd)
 exec > >(tee "$OUT/check.log") 2>&1
 fails=0
@@ -43,11 +44,13 @@ fi
 
 NO_SIDEWAYS="document.documentElement.scrollWidth <= innerWidth || 'page is ' + document.documentElement.scrollWidth + 'px wide in a ' + innerWidth + 'px viewport'"
 
-for theme in light dark; do
-  for width in 1280 390; do
-    tag="$theme $width"
-    ab set viewport "$width" "$([ "$width" = 390 ] && echo 844 || echo 800)" >/dev/null
-    ab set media "$theme" reduced-motion >/dev/null
+# drive THEME WIDTH: every check for one theme and width, in a browser session of its own.
+drive() {
+    local theme=$1 width=$2 tag="$1 $2" first=1
+    SESSION=$SESSION-$theme-$width
+    trap 'ab close >/dev/null 2>&1' EXIT
+    look() { ab set viewport "$width" "$([ "$width" = 390 ] && echo 844 || echo 800)" >/dev/null; ab set media "$theme" reduced-motion >/dev/null; }
+    look
     ab open "$URL/" >/dev/null
     check "$tag theme" "document.documentElement.dataset.theme === '$theme' || 'data-theme is ' + document.documentElement.dataset.theme"
     check "$tag hero" "(() => {
@@ -67,6 +70,10 @@ for theme in light dark; do
 
     IFS=',' read -ra names <<<"$(sed -E 's/ \| /,/g; s/[^:,]+: //g; s/, /,/g' <<<"$EXPECT")"
     for name in "${names[@]}"; do
+      # Once agent-browser 0.41 has pressed Escape, every mouse move in that tab takes 5 s. A new tab is quick,
+      # but starts at its own size and theme.
+      [ -n "$first" ] || { ab tab new "$URL/" >/dev/null; look; }
+      first=
       # agent-browser's click refuses the tile button: its own ::after covers the tile. Click the drawing like a user.
       xy=$(ab eval "(() => {
         const w = [...document.querySelectorAll('.tile')].find(t => t.querySelector('.tile-name button')?.textContent === '$name')?.querySelector('.tile-well');
@@ -92,6 +99,7 @@ for theme in light dark; do
       check "$tag $name dialog fits" "(() => {
         const d = document.querySelector('dialog'), r = d.getBoundingClientRect();
         if (!d.open) return 'dialog is closed';
+        if (innerWidth !== $width || document.documentElement.dataset.theme !== '$theme') return 'page is ' + innerWidth + 'px wide in ' + document.documentElement.dataset.theme;
         if (r.left < 0 || r.right > innerWidth || d.scrollWidth > d.clientWidth) return 'dialog spans ' + Math.round(r.left) + '..' + Math.round(r.right) + ', scrollWidth ' + d.scrollWidth;
         return $NO_SIDEWAYS;
       })()"
@@ -103,10 +111,25 @@ for theme in light dark; do
     errors=$(ab errors 2>&1)
     if [ -z "$errors" ]; then echo "PASS $tag no page errors"; else echo "FAIL $tag page errors: $errors"; fails=$((fails + 1)); fi
     ab errors --clear >/dev/null
+    echo "END $tag"
+}
+
+# The four pairs share nothing, so they run side by side. Their results print in a fixed order.
+for theme in light dark; do
+  for width in 1280 390; do
+    (drive "$theme" "$width") >"$parts/$theme $width" 2>&1 &
   done
 done
+wait
+for part in 'light 1280' 'light 390' 'dark 1280' 'dark 390'; do
+  grep -v '^END ' "$parts/$part"
+  failed=$(grep -c '^FAIL' "$parts/$part")
+  fails=$((fails + failed))
+  grep -qx "END $part" "$parts/$part" || { echo "FAIL $part stopped early"; fails=$((fails + 1)); }
+done
 
-# The footer pill: light to dark, saved across a reload. The session's media is still dark, so start from light.
+# The footer pill: light to dark, saved across a reload.
+trap 'ab close >/dev/null 2>&1; rm -rf "$parts"' EXIT
 ab set media light >/dev/null
 ab open "$URL/" >/dev/null
 ab find role button click --name 'Switch to dark theme' >/dev/null
